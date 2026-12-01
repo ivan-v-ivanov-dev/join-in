@@ -9,6 +9,7 @@ import com.joinin.reaction.service.feign.PostServiceClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -35,5 +36,21 @@ public class CommentServiceImpl implements CommentService {
         int commentsReactionsCount = commentRepository.retrieveCommentsReactionsCount(commentIdentities);
         log.info("Retrieve all comments reactions count for comments: " + String.join(", ", commentIdentities));
         return commentsReactionsCount;
+    }
+
+    @Override
+    @Transactional
+    public void likeAComment(String profileIdentity, String commentIdentity) {
+        commentRepository.deleteCommentReaction(profileIdentity, commentIdentity);
+        commentRepository.likeAComment(profileIdentity, commentIdentity);
+        log.info("User liked a comment. Profile identity: " + profileIdentity + ". Comment identity: " + commentIdentity);
+    }
+
+    @Override
+    @Transactional
+    public void dislikeAComment(String profileIdentity, String commentIdentity) {
+        commentRepository.deleteCommentReaction(profileIdentity, commentIdentity);
+        commentRepository.dislikeAComment(profileIdentity, commentIdentity);
+        log.info("User disliked a comment. Profile identity: " + profileIdentity + ". Comment identity: " + commentIdentity);
     }
 }

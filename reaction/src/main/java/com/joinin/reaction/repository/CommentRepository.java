@@ -40,4 +40,29 @@ public interface CommentRepository extends Neo4jRepository<Comment, String> {
             RETURN count(reaction)
             """)
     int retrieveCommentsReactionsCount(@Param("commentIdentities") List<String> commentIdentities);
+
+    @Query("""
+        MATCH (:Profile {identity: $profileIdentity})-[reaction:LIKE|DISLIKE]->(:Comment {identity: $commentIdentity})
+        DELETE reaction
+        """)
+    void deleteCommentReaction(@Param("profileIdentity") String profileIdentity,
+                               @Param("commentIdentity") String commentIdentity);
+
+    @Query("""
+        MATCH (profile:Profile {identity: $profileIdentity})
+        MERGE (comment:Comment {identity: $commentIdentity})
+        MERGE (profile)-[reaction:LIKE]->(comment)
+        ON CREATE SET reaction.reactedAt = datetime()
+        """)
+    void likeAComment(@Param("profileIdentity") String profileIdentity,
+                     @Param("commentIdentity") String commentIdentity);
+
+    @Query("""
+        MATCH (profile:Profile {identity: $profileIdentity})
+        MERGE (comment:Comment {identity: $commentIdentity})
+        MERGE (profile)-[reaction:DISLIKE]->(comment)
+        ON CREATE SET reaction.reactedAt = datetime()
+        """)
+    void dislikeAComment(@Param("profileIdentity") String profileIdentity,
+                     @Param("commentIdentity") String commentIdentity);
 }

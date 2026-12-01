@@ -8,4 +8,8 @@ public interface CommentService {
     List<CommentReactionsCountRpReactionService> retrieveCommentsReactionsCount(List<String> identities);
 
     int retrieveCommentsReactionsCountByProfileIdentity(String identity);
+
+    void likeAComment(String profileIdentity, String commentIdentity);
+
+    void dislikeAComment(String profileIdentity, String commentIdentity);
 }
