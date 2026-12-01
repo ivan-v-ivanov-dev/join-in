@@ -1,5 +1,6 @@
 package com.joinin.mvc.controller;
 
+import com.joinin.mvc.model.CommentRq;
 import com.joinin.mvc.model.EditProfileRq;
 import com.joinin.mvc.model.PostRq;
 import com.joinin.mvc.model.RegisterRq;
@@ -175,9 +176,23 @@ public class MvcController {
     }
 
     @PostMapping(value = "/profile/{identity}/post", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public String postAPost(@PathVariable("identity") String identity,@ModelAttribute PostRq postRq) {
+    public String postAPost(@PathVariable("identity") String identity, @ModelAttribute PostRq postRq) {
         postService.post(identity, postRq);
         return "redirect:/profile/" + identity;
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
+    public String commentPost(@PathVariable String profileIdentity,
+                              @PathVariable String postIdentity,
+                              @Valid @ModelAttribute CommentRq commentRq,
+                              BindingResult errors,
+                              @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        if (!errors.hasErrors()) {
+            postService.postAComment(profileIdentity, postIdentity, commentRq);
+        }
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
     }
 
     @GetMapping("/health")

@@ -1,10 +1,7 @@
 package com.joinin.mvc.mappers;
 
 import com.join_in.common_models.*;
-import com.joinin.mvc.model.Comment;
-import com.joinin.mvc.model.PollOption;
-import com.joinin.mvc.model.Post;
-import com.joinin.mvc.model.PostRq;
+import com.joinin.mvc.model.*;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -39,4 +36,6 @@ public interface PostMapper {
             );
         }
     }
+
+    CommentGatewayRq fromCommentRqToCommentGatewayRq(CommentRq commentRq);
 }

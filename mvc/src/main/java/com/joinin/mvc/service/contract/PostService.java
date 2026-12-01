@@ -1,5 +1,6 @@
 package com.joinin.mvc.service.contract;
 
+import com.joinin.mvc.model.CommentRq;
 import com.joinin.mvc.model.Post;
 import com.joinin.mvc.model.PostRq;
 import org.jspecify.annotations.Nullable;
@@ -16,4 +17,6 @@ public interface PostService {
     List<Post> retrieveProfileFeedPosts(String identity);
 
     void post(String identity, PostRq postRq);
+
+    void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq);
 }

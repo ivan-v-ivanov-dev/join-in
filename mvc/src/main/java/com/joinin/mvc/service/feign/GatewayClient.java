@@ -113,4 +113,9 @@ public interface GatewayClient {
 
     @PostMapping("/profile/{identity}/post")
     void postAPost(@PathVariable("identity") String identity, @RequestBody PostGatewayRq postGatewayRq);
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
+    void postAComment(@PathVariable("profileIdentity") String profileIdentity,
+                      @PathVariable("postIdentity") String postIdentity,
+                      @RequestBody CommentGatewayRq commentGatewayRq);
 }

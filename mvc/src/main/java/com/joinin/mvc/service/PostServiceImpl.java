@@ -2,6 +2,7 @@ package com.joinin.mvc.service;
 
 import com.join_in.common_models.PostRpGatewayService;
 import com.joinin.mvc.mappers.PostMapper;
+import com.joinin.mvc.model.CommentRq;
 import com.joinin.mvc.model.Post;
 import com.joinin.mvc.model.PostRq;
 import com.joinin.mvc.service.contract.PostService;
@@ -56,5 +57,11 @@ public class PostServiceImpl implements PostService {
     public void post(String identity, PostRq postRq) {
         gatewayClient.postAPost(identity, postMapper.fromPostRqToPostGatewayRq(postRq));
         log.info("Send a post to Gateway Service. Profile identity: " + identity);
+    }
+
+    @Override
+    public void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq) {
+        gatewayClient.postAComment(profileIdentity, postIdentity, postMapper.fromCommentRqToCommentGatewayRq(commentRq));
+        log.info("Send a post comment to Gateway Service. Profile identity: " + profileIdentity);
     }
 }

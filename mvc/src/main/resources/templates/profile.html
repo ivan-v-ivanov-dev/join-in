@@ -1621,8 +1621,10 @@
                                                     <!-- ==================== ADD COMMENT ==================== -->
 
                                                     <form class="comment-text d-flex align-items-center mt-3"
-                                                          th:action="@{/post/{identity}/comments(identity=${post.postIdentity})}"
+                                                          th:action="@{/profile/{profileIdentity}/post/{postIdentity}/comment(profileIdentity=${profile.identity}, postIdentity=${post.postIdentity})}"
                                                           method="post">
+
+                                                        <input type="hidden" name="redirectTo" value="profile"/>
 
                                                         <input type="text"
                                                                name="content"
@@ -1634,14 +1636,8 @@
                                                         <button type="submit"
                                                                 class="border-0 bg-transparent ms-2 p-0"
                                                                 aria-label="Send comment">
-
-                        <span class="material-symbols-outlined text-primary"
-                              style="font-size: 32px;">
-                            send
-                        </span>
-
+                                                            <span class="material-symbols-outlined text-primary" style="font-size: 32px;">send</span>
                                                         </button>
-
                                                     </form>
 
                                                 </div>
