@@ -570,7 +570,7 @@
 
                 <li class="nav-item">
                     <a class="nav-link"
-                       href="../app/profile-list.html">
+                       th:href="@{/profile/{identity}(identity=${profile.identity})}">
                         <i class="icon material-symbols-outlined">person</i>
                         <span class="item-name">Profile</span>
                     </a>
