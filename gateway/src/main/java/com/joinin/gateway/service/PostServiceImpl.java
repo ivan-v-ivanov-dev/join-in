@@ -6,6 +6,7 @@ import com.join_in.common_models.PostRpGatewayService;
 import com.join_in.common_models.PostRpPostService;
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.Comment;
+import com.join_in.kafka_models.messages.CommentReaction;
 import com.join_in.kafka_models.messages.Post;
 import com.joinin.gateway.mapper.PostMapper;
 import com.joinin.gateway.service.contract.PostService;
@@ -31,6 +32,10 @@ public class PostServiceImpl implements PostService {
     private String postAPostTopic;
     @Value("${spring.kafka.topic.post-a-comment}")
     private String postACommentTopic;
+    @Value("${spring.kafka.topic.like-a-comment}")
+    private String likeACommentTopic;
+    @Value("${spring.kafka.topic.dislike-a-comment}")
+    private String dislikeACommentTopic;
 
     @Override
     public List<PostRpGatewayService> retrieveProfilePosts(String identity) {
@@ -78,5 +83,19 @@ public class PostServiceImpl implements PostService {
         KafkaMessage commentMessage = new Comment(profileIdentity, postIdentity, commentGatewayRq.content());
         kafkaTemplate.send(postACommentTopic, commentMessage);
         log.info("Post a new comment message sent to Post service. Profile identity: " + profileIdentity);
+    }
+
+    @Override
+    public void likeAComment(String profileIdentity, String commentIdentity) {
+        KafkaMessage likeACommentMessage = new CommentReaction(profileIdentity, commentIdentity);
+        kafkaTemplate.send(likeACommentTopic, likeACommentMessage);
+        log.info("User liked a comment. Profile identity " + profileIdentity + ". Comment identity: " + commentIdentity);
+    }
+
+    @Override
+    public void dislikeAComment(String profileIdentity, String commentIdentity) {
+        KafkaMessage dislikeACommentMessage = new CommentReaction(profileIdentity, commentIdentity);
+        kafkaTemplate.send(likeACommentTopic, dislikeACommentMessage);
+        log.info("User disliked a comment. Profile identity " + profileIdentity + ". Comment identity: " + commentIdentity);
     }
 }

@@ -18,4 +18,8 @@ public interface PostService {
     void postAPost(String identity, PostGatewayRq postGatewayRq);
 
     void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq);
+
+    void likeAComment(String profileIdentity, String commentIdentity);
+
+    void dislikeAComment(String profileIdentity, String commentIdentity);
 }

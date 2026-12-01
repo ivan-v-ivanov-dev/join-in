@@ -194,6 +194,18 @@ public class ApiGatewayController {
         postService.postAComment(profileIdentity, postIdentity, commentGatewayRq);
     }
 
+    @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
+    public void likeAComment(@PathVariable("profileIdentity") String profileIdentity,
+                            @PathVariable("commentIdentity") String commentIdentity) {
+        postService.likeAComment(profileIdentity, commentIdentity);
+    }
+
+    @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
+    public void dislikeAComment(@PathVariable("profileIdentity") String profileIdentity,
+                               @PathVariable("commentIdentity") String commentIdentity) {
+        postService.dislikeAComment(profileIdentity, commentIdentity);
+    }
+
     @GetMapping("/health")
     public String health() {
         return "API Gateway service is HEALTHY.";

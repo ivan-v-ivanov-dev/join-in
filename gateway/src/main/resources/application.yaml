@@ -21,6 +21,8 @@ spring:
       unfriend: unfriend
       post-a-post: post-a-post
       post-a-comment: post-a-comment
+      like-a-comment: like-a-comment
+      dislike-a-comment: dislike-a-comment
 
 #Identity service Feign client
 identity:
