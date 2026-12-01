@@ -21,6 +21,30 @@ public class ReactionServiceImpl implements ReactionService {
     }
 
     @Override
+    public void likeAPost(String profileIdentity, String postIdentity) {
+        gatewayClient.likeAPost(profileIdentity, postIdentity);
+        log.info("User liked a post sent to Gateway service. Profile identity " + profileIdentity);
+    }
+
+    @Override
+    public void dislikeAPost(String profileIdentity, String postIdentity) {
+        gatewayClient.dislikeAPost(profileIdentity, postIdentity);
+        log.info("User disliked a post sent to Gateway service. Profile identity " + profileIdentity);
+    }
+
+    @Override
+    public void hahaAPost(String profileIdentity, String postIdentity) {
+        gatewayClient.hahaAPost(profileIdentity, postIdentity);
+        log.info("User haha a post sent to Gateway service. Profile identity " + profileIdentity);
+    }
+
+    @Override
+    public void angryAPost(String profileIdentity, String postIdentity) {
+        gatewayClient.angryAPost(profileIdentity, postIdentity);
+        log.info("User angry a post sent to Gateway service. Profile identity " + profileIdentity);
+    }
+
+    @Override
     public void likeComment(String profileIdentity, String commentIdentity) {
         gatewayClient.likeAComment(profileIdentity, commentIdentity);
         log.info("User liked a comment sent to Gateway service. Profile identity " + profileIdentity);

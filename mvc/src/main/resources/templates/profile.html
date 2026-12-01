@@ -1447,43 +1447,28 @@
                                                                     <!-- Reaction buttons -->
                                                                     <div class="dropdown-menu py-2">
 
-                                                                        <form th:action="@{/posts/{identity}/reactions(identity=${post.postIdentity})}"
-                                                                              method="post"
-                                                                              class="d-flex px-2">
+                                                                        <form method="post" class="d-flex px-2">
+
+                                                                            <input type="hidden" name="redirectTo" value="profile"/>
 
                                                                             <button type="submit"
-                                                                                    name="reaction"
-                                                                                    value="LIKE"
-                                                                                    class="btn border-0 fs-4"
-                                                                                    title="Like">
-                                                                                👍
-                                                                            </button>
+                                                                                    th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/like(profileIdentity=${profile.identity}, postIdentity=${post.postIdentity})}"
+                                                                                    class="btn border-0 fs-4" title="Like">👍</button>
 
                                                                             <button type="submit"
-                                                                                    name="reaction"
-                                                                                    value="DISLIKE"
-                                                                                    class="btn border-0 fs-4"
-                                                                                    title="Dislike">
-                                                                                👎
-                                                                            </button>
+                                                                                    th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/dislike(profileIdentity=${profile.identity}, postIdentity=${post.postIdentity})}"
+                                                                                    class="btn border-0 fs-4" title="Dislike">👎</button>
 
                                                                             <button type="submit"
-                                                                                    name="reaction"
-                                                                                    value="HAHA"
-                                                                                    class="btn border-0 fs-4"
-                                                                                    title="Haha">
-                                                                                😂
-                                                                            </button>
+                                                                                    th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/haha(profileIdentity=${profile.identity}, postIdentity=${post.postIdentity})}"
+                                                                                    class="btn border-0 fs-4" title="Haha">😂</button>
 
                                                                             <button type="submit"
-                                                                                    name="reaction"
-                                                                                    value="ANGRY"
-                                                                                    class="btn border-0 fs-4"
-                                                                                    title="Angry">
-                                                                                😡
-                                                                            </button>
+                                                                                    th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/angry(profileIdentity=${profile.identity}, postIdentity=${post.postIdentity})}"
+                                                                                    class="btn border-0 fs-4" title="Angry">😡</button>
 
                                                                         </form>
+
                                                                     </div>
                                                                 </div>
 

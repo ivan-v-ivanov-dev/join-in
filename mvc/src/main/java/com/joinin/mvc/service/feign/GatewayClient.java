@@ -119,11 +119,27 @@ public interface GatewayClient {
                       @PathVariable("postIdentity") String postIdentity,
                       @RequestBody CommentGatewayRq commentGatewayRq);
 
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")
+    void likeAPost(@PathVariable("profileIdentity") String profileIdentity,
+                   @PathVariable("postIdentity") String postIdentity);
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/dislike")
+    void dislikeAPost(@PathVariable("profileIdentity") String profileIdentity,
+                      @PathVariable("postIdentity") String postIdentity);
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/haha")
+    void hahaAPost(@PathVariable("profileIdentity") String profileIdentity,
+                   @PathVariable("postIdentity") String postIdentity);
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/angry")
+    void angryAPost(@PathVariable("profileIdentity") String profileIdentity,
+                    @PathVariable("postIdentity") String postIdentity);
+
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     void likeAComment(@PathVariable("profileIdentity") String profileIdentity,
-                     @PathVariable("commentIdentity") String commentIdentity);
+                      @PathVariable("commentIdentity") String commentIdentity);
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
     void dislikeAComment(@PathVariable("profileIdentity") String profileIdentity,
-                        @PathVariable("commentIdentity") String commentIdentity);
+                         @PathVariable("commentIdentity") String commentIdentity);
 }

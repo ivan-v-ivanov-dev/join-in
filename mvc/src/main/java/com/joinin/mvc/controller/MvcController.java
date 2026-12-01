@@ -195,6 +195,46 @@ public class MvcController {
                 "redirect:/profile/" + profileIdentity;
     }
 
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")
+    public String likePost(@PathVariable String profileIdentity,
+                           @PathVariable String postIdentity,
+                           @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        reactionService.likeAPost(profileIdentity, postIdentity);
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/dislike")
+    public String dislikePost(@PathVariable String profileIdentity,
+                              @PathVariable String postIdentity,
+                              @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        reactionService.dislikeAPost(profileIdentity, postIdentity);
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/haha")
+    public String hahaPost(@PathVariable String profileIdentity,
+                           @PathVariable String postIdentity,
+                           @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        reactionService.hahaAPost(profileIdentity, postIdentity);
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/angry")
+    public String angryPost(@PathVariable String profileIdentity,
+                            @PathVariable String postIdentity,
+                            @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        reactionService.angryAPost(profileIdentity, postIdentity);
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
+    }
+
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     public String likeComment(@PathVariable String profileIdentity,
                               @PathVariable String commentIdentity,
