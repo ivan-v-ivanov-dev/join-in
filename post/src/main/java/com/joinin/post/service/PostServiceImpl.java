@@ -26,6 +26,7 @@ public class PostServiceImpl implements PostService {
 
     private final PostByAuthorRepository postByAuthorRepository;
     private final CommentByPostRepository commentByPostRepository;
+    private final CommentByAuthorRepository commentByAuthorRepository;
     private final FeedUserRepository feedUserRepository;
     private final PostByIdRepository postByIdRepository;
     private final PostByGroupRepository postByGroupRepository;
@@ -39,6 +40,8 @@ public class PostServiceImpl implements PostService {
     private final PostByAuthorMapper postByAuthorMapper;
     private final PostByGroupMapper postByGroupMapper;
     private final FeedUserMapper feedUserMapper;
+    private final CommentByAuthorMapper commentByAuthorMapper;
+    private final CommentByPostMapper commentByPostMapper;
     private final KafkaTemplate<String, KafkaMessage> kafkaTemplate;
 
     @Value("${spring.kafka.topic.post-an-image}")
@@ -166,5 +169,18 @@ public class PostServiceImpl implements PostService {
             feedUserRepository.saveAll(feedByUserPosts);
             log.info("Posts saved in feed_by_user table. Post identity: " + postByIdEntity.getPostIdentity());
         }
+    }
+
+    @Override
+    public void postAComment(String profileIdentity, String postIdentity, String content) {
+        // create comment by author entity
+        CommentByAuthorEntity commentByAuthorEntity = commentByAuthorMapper.toCommentByAuthorEntity(profileIdentity, postIdentity, content);
+        commentByAuthorRepository.save(commentByAuthorEntity);
+        log.info("Comment saved in comments_by_author. Comment identity: " + commentByAuthorEntity.getKey().getCommentIdentity());
+
+        // create comment by post entity
+        CommentByPostEntity commentByPostEntity = commentByPostMapper.toCommentByPostEntity(commentByAuthorEntity);
+        commentByPostRepository.save(commentByPostEntity);
+        log.info("Comment saved in comments_by_post. Comment identity: " + commentByPostEntity.getPrimaryKey().getCommentIdentity());
     }
 }

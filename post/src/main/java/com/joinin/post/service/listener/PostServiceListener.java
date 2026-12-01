@@ -1,6 +1,7 @@
 package com.joinin.post.service.listener;
 
 import com.join_in.kafka_models.KafkaMessage;
+import com.join_in.kafka_models.messages.Comment;
 import com.join_in.kafka_models.messages.Post;
 import com.joinin.post.service.contract.PostService;
 import lombok.RequiredArgsConstructor;
@@ -24,5 +25,14 @@ public class PostServiceListener {
         postService.postAPost(newPost.profileIdentity(), newPost.groupIdentity(), newPost.content(),
                 newPost.imageBytes(), newPost.youtubeUrl(),
                 newPost.pollQuestion(), newPost.pollOptions());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.post-a-comment}",
+            groupId = "${spring.kafka.group-id}")
+    public void postAComment(KafkaMessage message) {
+        Comment newComment = (Comment) message;
+        log.info("New post comment message received from Gateway service. Profile identity: " + newComment.profileIdentity());
+        postService.postAComment(newComment.profileIdentity(), newComment.postIdentity(), newComment.content());
     }
 }

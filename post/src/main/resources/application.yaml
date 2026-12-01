@@ -16,6 +16,7 @@ spring:
     topic:
       post-a-post: post-a-post
       post-an-image: post-an-image
+      post-a-comment: post-a-comment
 
   cassandra:
     contact-points: post-cassandra

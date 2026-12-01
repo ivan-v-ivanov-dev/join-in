@@ -14,4 +14,6 @@ public interface PostService {
     List<PostRpPostService> retrieveProfileFeedPosts(String identity);
 
     void postAPost(String profileIdentity, String groupIdentity, String content, byte[] imageBytes, String youtubeUrl, String pollQuestion, List<String> pollOptions);
+
+    void postAComment(String profileIdentity, String postIdentity, String content);
 }
