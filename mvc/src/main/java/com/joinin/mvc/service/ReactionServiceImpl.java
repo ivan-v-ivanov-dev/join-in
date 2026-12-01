@@ -19,4 +19,16 @@ public class ReactionServiceImpl implements ReactionService {
         log.info("Retrieve total reactions count for profile: " + identity);
         return reactionsCount;
     }
+
+    @Override
+    public void likeComment(String profileIdentity, String commentIdentity) {
+        gatewayClient.likeAComment(profileIdentity, commentIdentity);
+        log.info("User liked a comment sent to Gateway service. Profile identity " + profileIdentity);
+    }
+
+    @Override
+    public void dislikeComment(String profileIdentity, String commentIdentity) {
+        gatewayClient.dislikeAComment(profileIdentity, commentIdentity);
+        log.info("User disliked a comment sent to Gateway service. Profile identity " + profileIdentity);
+    }
 }

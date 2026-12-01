@@ -118,4 +118,12 @@ public interface GatewayClient {
     void postAComment(@PathVariable("profileIdentity") String profileIdentity,
                       @PathVariable("postIdentity") String postIdentity,
                       @RequestBody CommentGatewayRq commentGatewayRq);
+
+    @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
+    void likeAComment(@PathVariable("profileIdentity") String profileIdentity,
+                     @PathVariable("commentIdentity") String commentIdentity);
+
+    @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
+    void dislikeAComment(@PathVariable("profileIdentity") String profileIdentity,
+                        @PathVariable("commentIdentity") String commentIdentity);
 }

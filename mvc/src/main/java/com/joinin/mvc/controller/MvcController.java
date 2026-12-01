@@ -195,6 +195,26 @@ public class MvcController {
                 "redirect:/profile/" + profileIdentity;
     }
 
+    @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
+    public String likeComment(@PathVariable String profileIdentity,
+                              @PathVariable String commentIdentity,
+                              @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        reactionService.likeComment(profileIdentity, commentIdentity);
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
+    }
+
+    @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
+    public String dislikeComment(@PathVariable String profileIdentity,
+                                 @PathVariable String commentIdentity,
+                                 @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        reactionService.dislikeComment(profileIdentity, commentIdentity);
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + profileIdentity + "/feed" :
+                "redirect:/profile/" + profileIdentity;
+    }
+
     @GetMapping("/health")
     public String health() {
         return "edit-profile";

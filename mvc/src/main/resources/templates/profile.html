@@ -1569,34 +1569,20 @@
                                                                     <!-- Comment reactions -->
                                                                     <div class="d-flex flex-wrap align-items-center gap-3 comment-activity">
 
-                                                                        <form th:action="@{/comments/{identity}/reactions(identity=${comment.commentIdentity})}"
-                                                                              method="post"
-                                                                              class="d-inline">
-
-                                                                            <button type="submit"
-                                                                                    name="reaction"
-                                                                                    value="LIKE"
-                                                                                    class="btn btn-link p-0 text-decoration-none">
-                                                                                Like
-                                                                                <span th:text="${comment.likeCount}">0</span>
-
+                                                                        <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/like(profileIdentity=${profile.identity}, commentIdentity=${comment.commentIdentity})}"
+                                                                              method="post" class="d-inline">
+                                                                            <input type="hidden" name="redirectTo" value="profile"/>
+                                                                            <button type="submit" name="reaction" value="LIKE" class="btn btn-link p-0 text-decoration-none">
+                                                                                Like <span th:text="${comment.likeCount}">0</span>
                                                                             </button>
-
                                                                         </form>
 
-                                                                        <form th:action="@{/comments/{identity}/reactions(identity=${comment.commentIdentity})}"
-                                                                              method="post"
-                                                                              class="d-inline">
-
-                                                                            <button type="submit"
-                                                                                    name="reaction"
-                                                                                    value="DISLIKE"
-                                                                                    class="btn btn-link p-0 text-decoration-none">
-                                                                                Dislike
-                                                                                <span th:text="${comment.dislikeCount}">0</span>
-
+                                                                        <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/dislike(profileIdentity=${profile.identity}, commentIdentity=${comment.commentIdentity})}"
+                                                                              method="post" class="d-inline">
+                                                                            <input type="hidden" name="redirectTo" value="profile"/>
+                                                                            <button type="submit" name="reaction" value="DISLIKE" class="btn btn-link p-0 text-decoration-none">
+                                                                                Dislike <span th:text="${comment.dislikeCount}">0</span>
                                                                             </button>
-
                                                                         </form>
 
                                                                         <span class="text-muted"
