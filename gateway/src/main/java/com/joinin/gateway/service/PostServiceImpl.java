@@ -95,7 +95,7 @@ public class PostServiceImpl implements PostService {
     @Override
     public void dislikeAComment(String profileIdentity, String commentIdentity) {
         KafkaMessage dislikeACommentMessage = new CommentReaction(profileIdentity, commentIdentity);
-        kafkaTemplate.send(likeACommentTopic, dislikeACommentMessage);
+        kafkaTemplate.send(dislikeACommentTopic, dislikeACommentMessage);
         log.info("User disliked a comment. Profile identity " + profileIdentity + ". Comment identity: " + commentIdentity);
     }
 }
