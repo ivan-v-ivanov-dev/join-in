@@ -5,7 +5,7 @@ import com.join_in.kafka_models.messages.CommentReaction;
 import com.join_in.kafka_models.messages.PostReaction;
 import com.joinin.gateway.service.contract.ReactionService;
 import com.joinin.gateway.service.feign.ReactionServiceClient;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ReactionServiceImpl implements ReactionService {
 
     private final ReactionServiceClient reactionServiceClient;
