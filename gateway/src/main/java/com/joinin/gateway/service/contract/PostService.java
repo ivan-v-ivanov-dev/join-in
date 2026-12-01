@@ -19,7 +19,4 @@ public interface PostService {
 
     void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq);
 
-    void likeAComment(String profileIdentity, String commentIdentity);
-
-    void dislikeAComment(String profileIdentity, String commentIdentity);
 }
