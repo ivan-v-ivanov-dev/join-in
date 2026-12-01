@@ -1,5 +1,6 @@
 package com.joinin.gateway.service;
 
+import com.join_in.common_models.CommentGatewayRq;
 import com.join_in.common_models.PostGatewayRq;
 import com.join_in.common_models.PostRpGatewayService;
 import com.join_in.common_models.PostRpPostService;
@@ -67,5 +68,11 @@ public class PostServiceImpl implements PostService {
                 postGatewayRq.pollQuestion(), postGatewayRq.pollOptions());
         kafkaTemplate.send(postAPostTopic, postMessage);
         log.info("Post a new post message sent to Post service. Profile identity: " + identity);
+    }
+
+    @Override
+    public void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq) {
+        log.info("***" + commentGatewayRq.content());
+        log.info("Post a new comment message sent to Post service. Profile identity: " + profileIdentity);
     }
 }

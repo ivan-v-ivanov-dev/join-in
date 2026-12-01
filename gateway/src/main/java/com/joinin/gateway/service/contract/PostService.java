@@ -1,5 +1,6 @@
 package com.joinin.gateway.service.contract;
 
+import com.join_in.common_models.CommentGatewayRq;
 import com.join_in.common_models.PostGatewayRq;
 import com.join_in.common_models.PostRpGatewayService;
 
@@ -15,4 +16,6 @@ public interface PostService {
     List<PostRpGatewayService> retrieveProfileFeedPosts(String identity);
 
     void postAPost(String identity, PostGatewayRq postGatewayRq);
+
+    void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq);
 }

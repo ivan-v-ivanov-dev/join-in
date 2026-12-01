@@ -187,6 +187,13 @@ public class ApiGatewayController {
         postService.postAPost(identity, postGatewayRq);
     }
 
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
+    public void postAComment(@PathVariable("profileIdentity") String profileIdentity,
+                             @PathVariable("postIdentity") String postIdentity,
+                             @RequestBody CommentGatewayRq commentGatewayRq) {
+        postService.postAComment(profileIdentity, postIdentity, commentGatewayRq);
+    }
+
     @GetMapping("/health")
     public String health() {
         return "API Gateway service is HEALTHY.";
