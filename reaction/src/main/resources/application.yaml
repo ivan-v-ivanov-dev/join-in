@@ -15,6 +15,10 @@ spring:
     offset-reset: earliest
     topic:
       new-registered-user-info: new-registered-user-info
+      like-a-post: like-a-post
+      dislike-a-post: dislike-a-post
+      haha-a-post: haha-a-post
+      angry-a-post: angry-a-post
       like-a-comment: like-a-comment
       dislike-a-comment: dislike-a-comment
 

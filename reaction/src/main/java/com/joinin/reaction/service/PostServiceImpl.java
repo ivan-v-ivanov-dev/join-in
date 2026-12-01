@@ -33,7 +33,35 @@ public class PostServiceImpl implements PostService {
         List<String> postIdentities = postServiceClient.retrievePostIdentitiesByAuthor(identity);
         log.info("Retrieve post identities for profile: " + identity);
         int postsReactionsCount = postRepository.retrievePostsReactionsCount(postIdentities);
-        log.info("Retrieve posts reactions count. Posts identities: " + String.join(", ", postIdentities) );
+        log.info("Retrieve posts reactions count. Posts identities: " + String.join(", ", postIdentities));
         return postsReactionsCount;
+    }
+
+    @Override
+    public void likeAPost(String profileIdentity, String postIdentity) {
+        postRepository.deletePostReaction(profileIdentity, postIdentity);
+        postRepository.likeAPost(profileIdentity, postIdentity);
+        log.info("User " + profileIdentity + " liked a post. Post identity: " + postIdentity);
+    }
+
+    @Override
+    public void dislikeAPost(String profileIdentity, String postIdentity) {
+        postRepository.deletePostReaction(profileIdentity, postIdentity);
+        postRepository.dislikeAPost(profileIdentity, postIdentity);
+        log.info("User " + profileIdentity + " disliked a post. Post identity: " + postIdentity);
+    }
+
+    @Override
+    public void hahaAPost(String profileIdentity, String postIdentity) {
+        postRepository.deletePostReaction(profileIdentity, postIdentity);
+        postRepository.hahaAPost(profileIdentity, postIdentity);
+        log.info("User " + profileIdentity + " haha a post. Post identity: " + postIdentity);
+    }
+
+    @Override
+    public void angryAPost(String profileIdentity, String postIdentity) {
+        postRepository.deletePostReaction(profileIdentity, postIdentity);
+        postRepository.angryAPost(profileIdentity, postIdentity);
+        log.info("User " + profileIdentity + " angry a post. Post identity: " + postIdentity);
     }
 }

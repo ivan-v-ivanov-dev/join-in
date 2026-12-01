@@ -49,4 +49,43 @@ public interface PostRepository extends Neo4jRepository<Post, String> {
             RETURN count(reaction) AS reactionCount
             """)
     int retrievePostsReactionsCount(@Param("postIdentities") List<String> postIdentities);
+
+    @Query("""
+            MATCH (:Profile {identity: $profileIdentity})-[reaction:LIKE|DISLIKE|HAHA|ANGRY]->(:Post {identity: $postIdentity})
+            DELETE reaction
+            """)
+    void deletePostReaction(@Param("profileIdentity") String profileIdentity,
+                            @Param("postIdentity") String postIdentity);
+
+    @Query("""
+            MATCH (profile:Profile {identity: $profileIdentity})
+            MERGE (post:Post {identity: $postIdentity})
+            MERGE (profile)-[:LIKE]->(post)
+            """)
+    void likeAPost(@Param("profileIdentity") String profileIdentity,
+                   @Param("postIdentity") String postIdentity);
+
+    @Query("""
+            MATCH (profile:Profile {identity: $profileIdentity})
+            MERGE (post:Post {identity: $postIdentity})
+            MERGE (profile)-[:DISLIKE]->(post)
+            """)
+    void dislikeAPost(@Param("profileIdentity") String profileIdentity,
+                      @Param("postIdentity") String postIdentity);
+
+    @Query("""
+            MATCH (profile:Profile {identity: $profileIdentity})
+            MERGE (post:Post {identity: $postIdentity})
+            MERGE (profile)-[:HAHA]->(post)
+            """)
+    void hahaAPost(@Param("profileIdentity") String profileIdentity,
+                   @Param("postIdentity") String postIdentity);
+
+    @Query("""
+            MATCH (profile:Profile {identity: $profileIdentity})
+            MERGE (post:Post {identity: $postIdentity})
+            MERGE (profile)-[:ANGRY]->(post)
+            """)
+    void angryAPost(@Param("profileIdentity") String profileIdentity,
+                    @Param("postIdentity") String postIdentity);
 }
