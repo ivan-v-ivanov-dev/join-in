@@ -21,6 +21,10 @@ spring:
       unfriend: unfriend
       post-a-post: post-a-post
       post-a-comment: post-a-comment
+      like-a-post: like-a-post
+      dislike-a-post: dislike-a-post
+      haha-a-post: haha-a-post
+      angry-a-post: angry-a-post
       like-a-comment: like-a-comment
       dislike-a-comment: dislike-a-comment
 

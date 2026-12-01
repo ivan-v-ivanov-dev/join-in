@@ -194,6 +194,30 @@ public class ApiGatewayController {
         postService.postAComment(profileIdentity, postIdentity, commentGatewayRq);
     }
 
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")
+    public void likeAPost(@PathVariable("profileIdentity") String profileIdentity,
+                         @PathVariable("postIdentity") String postIdentity) {
+        reactionService.likeAPost(profileIdentity, postIdentity);
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/dislike")
+    public void dislikeAPost(@PathVariable("profileIdentity") String profileIdentity,
+                            @PathVariable("postIdentity") String postIdentity) {
+        reactionService.dislikeAPost(profileIdentity, postIdentity);
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/haha")
+    public void hahaAPost(@PathVariable("profileIdentity") String profileIdentity,
+                         @PathVariable("postIdentity") String postIdentity) {
+        reactionService.hahaAPost(profileIdentity, postIdentity);
+    }
+
+    @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/angry")
+    public void angryAPost(@PathVariable("profileIdentity") String profileIdentity,
+                          @PathVariable("postIdentity") String postIdentity) {
+        reactionService.angryAPost(profileIdentity, postIdentity);
+    }
+
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     public void likeAComment(@PathVariable("profileIdentity") String profileIdentity,
                             @PathVariable("commentIdentity") String commentIdentity) {

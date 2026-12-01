@@ -2,6 +2,7 @@ package com.joinin.gateway.service;
 
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.CommentReaction;
+import com.join_in.kafka_models.messages.PostReaction;
 import com.joinin.gateway.service.contract.ReactionService;
 import com.joinin.gateway.service.feign.ReactionServiceClient;
 import lombok.AllArgsConstructor;
@@ -18,6 +19,14 @@ public class ReactionServiceImpl implements ReactionService {
     private final ReactionServiceClient reactionServiceClient;
     private final KafkaTemplate<String, KafkaMessage> kafkaTemplate;
 
+    @Value("${spring.kafka.topic.like-a-post}")
+    private String likeAPostTopic;
+    @Value("${spring.kafka.topic.dislike-a-post}")
+    private String dislikeAPostTopic;
+    @Value("${spring.kafka.topic.haha-a-post}")
+    private String hahaAPostTopic;
+    @Value("${spring.kafka.topic.angry-a-post}")
+    private String angryAPostTopic;
     @Value("${spring.kafka.topic.like-a-comment}")
     private String likeACommentTopic;
     @Value("${spring.kafka.topic.dislike-a-comment}")
@@ -30,6 +39,34 @@ public class ReactionServiceImpl implements ReactionService {
         int commentsReactionCount = reactionServiceClient.retrieveCommentsReactionsCount(identity);
         log.info("Retrieve comments reactions count: " + commentsReactionCount);
         return postsReactionCount + commentsReactionCount;
+    }
+
+    @Override
+    public void likeAPost(String profileIdentity, String postIdentity) {
+        KafkaMessage likeAPostMessage = new PostReaction(profileIdentity, postIdentity);
+        kafkaTemplate.send(likeAPostTopic, likeAPostMessage);
+        log.info("User liked a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
+    }
+
+    @Override
+    public void dislikeAPost(String profileIdentity, String postIdentity) {
+        KafkaMessage dislikeAPostMessage = new PostReaction(profileIdentity, postIdentity);
+        kafkaTemplate.send(dislikeAPostTopic, dislikeAPostMessage);
+        log.info("User disliked a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
+    }
+
+    @Override
+    public void hahaAPost(String profileIdentity, String postIdentity) {
+        KafkaMessage hahaAPostMessage = new PostReaction(profileIdentity, postIdentity);
+        kafkaTemplate.send(hahaAPostTopic, hahaAPostMessage);
+        log.info("User haha a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
+    }
+
+    @Override
+    public void angryAPost(String profileIdentity, String postIdentity) {
+        KafkaMessage angryAPostMessage = new PostReaction(profileIdentity, postIdentity);
+        kafkaTemplate.send(angryAPostTopic, angryAPostMessage);
+        log.info("User angry a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
     }
 
     @Override
