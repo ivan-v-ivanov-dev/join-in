@@ -15,5 +15,6 @@ public interface PostService {
 
     void postAPost(String profileIdentity, String groupIdentity, String content, byte[] imageBytes, String youtubeUrl, String pollQuestion, List<String> pollOptions);
 
-    void postAComment(String profileIdentity, String postIdentity, String content);
+    void postAComment(String profileIdentity, String postIdentity, String content,
+                      String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName);
 }

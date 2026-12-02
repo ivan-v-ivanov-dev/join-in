@@ -33,6 +33,7 @@ public class PostServiceListener {
     public void postAComment(KafkaMessage message) {
         Comment newComment = (Comment) message;
         log.info("New post comment message received from Gateway service. Profile identity: " + newComment.profileIdentity());
-        postService.postAComment(newComment.profileIdentity(), newComment.postIdentity(), newComment.content());
+        postService.postAComment(newComment.profileIdentity(), newComment.postIdentity(), newComment.content(),
+                newComment.postAuthorIdentity(), newComment.commentAuthorFirstName(), newComment.commentAuthorLastName());
     }
 }

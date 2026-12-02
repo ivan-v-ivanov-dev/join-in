@@ -2,6 +2,7 @@ package com.joinin.post.service;
 
 import com.join_in.common_models.*;
 import com.join_in.kafka_models.KafkaMessage;
+import com.join_in.kafka_models.messages.Notification;
 import com.join_in.kafka_models.messages.PostImage;
 import com.joinin.post.mapper.*;
 import com.joinin.post.model.*;
@@ -46,6 +47,8 @@ public class PostServiceImpl implements PostService {
 
     @Value("${spring.kafka.topic.post-an-image}")
     private String postAnImageTopic;
+    @Value("${spring.kafka.topic.post-a-comment-notification}")
+    private String postACommentNotificationTopic;
 
     @Override
     public List<PostRpPostService> retrievePostsByAuthor(String identity) {
@@ -172,7 +175,8 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void postAComment(String profileIdentity, String postIdentity, String content) {
+    public void postAComment(String profileIdentity, String postIdentity, String content,
+                             String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName) {
         // create comment by author entity
         CommentByAuthorEntity commentByAuthorEntity = commentByAuthorMapper.toCommentByAuthorEntity(profileIdentity, postIdentity, content);
         commentByAuthorRepository.save(commentByAuthorEntity);
@@ -182,5 +186,13 @@ public class PostServiceImpl implements PostService {
         CommentByPostEntity commentByPostEntity = commentByPostMapper.toCommentByPostEntity(commentByAuthorEntity);
         commentByPostRepository.save(commentByPostEntity);
         log.info("Comment saved in comments_by_post. Comment identity: " + commentByPostEntity.getPrimaryKey().getCommentIdentity());
+
+        //send notification
+        if (!profileIdentity.equals(postAuthorIdentity)) {
+            KafkaMessage commentAPostNotification = new Notification(profileIdentity, postAuthorIdentity, postIdentity,
+                    String.format("%s %s comment your publication", commentAuthorFirstName, commentAuthorLastName));
+            kafkaTemplate.send(postACommentNotificationTopic, commentAPostNotification);
+            log.info("Send post a comment notification");
+        }
     }
 }
