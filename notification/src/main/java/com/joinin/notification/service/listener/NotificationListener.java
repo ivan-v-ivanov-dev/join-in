@@ -74,4 +74,26 @@ public class NotificationListener {
         notificationService.reactAPostNotification(angryAPostMessage.profileIdentity(), angryAPostMessage.postIdentity(),
                 angryAPostMessage.notificationMessage(), angryAPostMessage.postAuthorIdentity());
     }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.like-a-comment-notification}",
+            groupId = "${spring.kafka.group-id}")
+    public void likeACommentNotification(KafkaMessage message) {
+        Notification likeACommentNotificationMessage = (Notification) message;
+        log.info("New like a comment message received from Reaction service");
+        notificationService.reactACommentNotification(likeACommentNotificationMessage.profileIdentity(),
+                likeACommentNotificationMessage.postIdentity(), likeACommentNotificationMessage.notificationMessage(),
+                likeACommentNotificationMessage.postAuthorIdentity());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.dislike-a-comment-notification}",
+            groupId = "${spring.kafka.group-id}")
+    public void dislikeACommentNotification(KafkaMessage message) {
+        Notification dislikeACommentNotificationMessage = (Notification) message;
+        log.info("New dislike a comment message received from Reaction service");
+        notificationService.reactACommentNotification(dislikeACommentNotificationMessage.profileIdentity(),
+                dislikeACommentNotificationMessage.postIdentity(), dislikeACommentNotificationMessage.notificationMessage(),
+                dislikeACommentNotificationMessage.postAuthorIdentity());
+    }
 }

@@ -2,7 +2,6 @@ package com.joinin.notification.service;
 
 import com.join_in.common_models.NotificationRpNotificationService;
 import com.join_in.common_models.ProfileImageRpMediaService;
-import com.join_in.common_models.ProfileRpProfileNamesProfileService;
 import com.joinin.notification.mapper.NotificationMapper;
 import com.joinin.notification.model.Notification;
 import com.joinin.notification.repository.NotificationRepository;
@@ -50,16 +49,31 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    public void postACommentNotification(String commentAuthorIdentity, String postIdentity, String notificationMessage, String postAuthorIdentity) {
-        Notification notification = new Notification(commentAuthorIdentity, postIdentity, notificationMessage, false, LocalDateTime.now());
-        notificationRepository.createCollection(postAuthorIdentity);
-        notificationRepository.save(notification, postAuthorIdentity);
+    public void postACommentNotification(String commentAuthorIdentity, String postIdentity,
+                                         String notificationMessage, String postAuthorIdentity) {
+        sendNotification(commentAuthorIdentity, postIdentity, notificationMessage, postAuthorIdentity);
     }
 
     @Override
-    public void reactAPostNotification(String reactToPostProfileIdentity, String postIdentity, String notificationMessage, String postAuthorIdentity) {
-        Notification notification = new Notification(reactToPostProfileIdentity, postIdentity, notificationMessage, false, LocalDateTime.now());
-        notificationRepository.createCollection(postAuthorIdentity);
-        notificationRepository.save(notification, postAuthorIdentity);
+    public void reactAPostNotification(String reactToPostProfileIdentity, String postIdentity,
+                                       String notificationMessage, String postAuthorIdentity) {
+        sendNotification(reactToPostProfileIdentity, postIdentity, notificationMessage, postAuthorIdentity);
+    }
+
+    @Override
+    public void reactACommentNotification(String reactToCommentProfileIdentity, String postIdentity,
+                                          String notificationMessage, String commentAuthorIdentity) {
+        sendNotification(reactToCommentProfileIdentity, postIdentity, notificationMessage, commentAuthorIdentity);
+    }
+
+    private void sendNotification(String senderIdentity, String postIdentity,
+                                  String notificationMessage, String recipientIdentity) {
+        if (senderIdentity.equals(recipientIdentity)) {
+            return;
+        }
+
+        Notification notification = new Notification(senderIdentity, postIdentity,
+                notificationMessage, false, LocalDateTime.now());
+        notificationRepository.save(notification, recipientIdentity);
     }
 }

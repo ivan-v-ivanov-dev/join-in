@@ -12,5 +12,9 @@ public interface NotificationService {
     void postACommentNotification(String commentAuthorIdentity, String postIdentity,
                                   String notificationMessage, String postAuthorIdentity);
 
-    void reactAPostNotification(String reactToPostProfileIdentity, String postIdentity, String notificationMessage, String postAuthorIdentity);
+    void reactAPostNotification(String reactToPostProfileIdentity, String postIdentity,
+                                String notificationMessage, String postAuthorIdentity);
+
+    void reactACommentNotification(String reactToCommentProfileIdentity, String postIdentity,
+                                   String notificationMessage, String postAuthorIdentity);
 }

@@ -24,6 +24,8 @@ spring:
       dislike-a-post-notification: dislike-a-post-notification
       haha-a-post-notification: haha-a-post-notification
       angry-a-post-notification: angry-a-post-notification
+      like-a-comment-notification: like-a-comment-notification
+      dislike-a-comment-notification: dislike-a-comment-notification
 
 #Media service Feign client
 media:
