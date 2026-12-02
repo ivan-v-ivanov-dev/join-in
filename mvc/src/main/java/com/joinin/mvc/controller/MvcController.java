@@ -187,10 +187,12 @@ public class MvcController {
                               @Valid @ModelAttribute CommentRq commentRq,
                               BindingResult errors,
                               @RequestParam("postAuthorIdentity") String postAuthorIdentity,
-                              @RequestParam("commentAuthorFirstName") String commentAuthorFirstName,
-                              @RequestParam("commentAuthorLastName") String commentAuthorLastName,
+                              @RequestParam("commentAuthorNames") String commentAuthorNames,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         if (!errors.hasErrors()) {
+            String[] names = commentAuthorNames.trim().split("\\s+", 2);
+            String commentAuthorFirstName = names[0];
+            String commentAuthorLastName = names.length > 1 ? names[1] : "";
             postService.postAComment(profileIdentity, postIdentity, commentRq,
                     postAuthorIdentity, commentAuthorFirstName, commentAuthorLastName);
         }
