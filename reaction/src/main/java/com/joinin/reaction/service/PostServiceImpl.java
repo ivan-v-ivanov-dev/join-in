@@ -61,7 +61,7 @@ public class PostServiceImpl implements PostService {
         //send notification
         if (!profileIdentity.equals(postAuthorIdentity)) {
             KafkaMessage likeAPostNotificationMessage = new Notification(profileIdentity, postAuthorIdentity, postIdentity,
-                    String.format("%s %s liked your publication", reactionAuthorFirstName, reactionAuthorLastName));
+                    String.format("%s %s reacted with LIKE to your publication", reactionAuthorFirstName, reactionAuthorLastName));
             kafkaTemplate.send(likeAPostNotification, likeAPostNotificationMessage);
             log.info("Send like a post notification");
         }
@@ -77,7 +77,7 @@ public class PostServiceImpl implements PostService {
         //send notification
         if (!profileIdentity.equals(postAuthorIdentity)) {
             KafkaMessage dislikeAPostNotificationMessage = new Notification(profileIdentity, postAuthorIdentity, postIdentity,
-                    String.format("%s %s disliked your publication", reactionAuthorFirstName, reactionAuthorLastName));
+                    String.format("%s %s reacted with DISLIKE to your publication", reactionAuthorFirstName, reactionAuthorLastName));
             kafkaTemplate.send(dislikeAPostNotification, dislikeAPostNotificationMessage);
             log.info("Send dislike a post notification");
         }
@@ -93,7 +93,7 @@ public class PostServiceImpl implements PostService {
         //send notification
         if (!profileIdentity.equals(postAuthorIdentity)) {
             KafkaMessage hahaAPostNotificationMessage = new Notification(profileIdentity, postAuthorIdentity, postIdentity,
-                    String.format("%s %s haha your publication", reactionAuthorFirstName, reactionAuthorLastName));
+                    String.format("%s %s reacted with HAHA to your publication", reactionAuthorFirstName, reactionAuthorLastName));
             kafkaTemplate.send(hahaAPostNotification, hahaAPostNotificationMessage);
             log.info("Send haha a post notification");
         }
@@ -109,7 +109,7 @@ public class PostServiceImpl implements PostService {
         //send notification
         if (!profileIdentity.equals(postAuthorIdentity)) {
             KafkaMessage angryAPostNotificationMessage = new Notification(profileIdentity, postAuthorIdentity, postIdentity,
-                    String.format("%s %s angry your publication", reactionAuthorFirstName, reactionAuthorLastName));
+                    String.format("%s %s reacted with ANGRY to your publication", reactionAuthorFirstName, reactionAuthorLastName));
             kafkaTemplate.send(angryAPostNotification, angryAPostNotificationMessage);
             log.info("Send angry a post notification");
         }
