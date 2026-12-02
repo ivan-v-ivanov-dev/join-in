@@ -186,9 +186,13 @@ public class MvcController {
                               @PathVariable String postIdentity,
                               @Valid @ModelAttribute CommentRq commentRq,
                               BindingResult errors,
+                              @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                              @RequestParam("commentAuthorFirstName") String commentAuthorFirstName,
+                              @RequestParam("commentAuthorLastName") String commentAuthorLastName,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         if (!errors.hasErrors()) {
-            postService.postAComment(profileIdentity, postIdentity, commentRq);
+            postService.postAComment(profileIdentity, postIdentity, commentRq,
+                    postAuthorIdentity, commentAuthorFirstName, commentAuthorLastName);
         }
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :

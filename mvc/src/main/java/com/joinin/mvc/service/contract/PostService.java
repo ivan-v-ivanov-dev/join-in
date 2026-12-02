@@ -18,5 +18,6 @@ public interface PostService {
 
     void post(String identity, PostRq postRq);
 
-    void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq);
+    void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq,
+                      String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName);
 }

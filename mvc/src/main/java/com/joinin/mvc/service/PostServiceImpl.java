@@ -60,8 +60,10 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq) {
-        gatewayClient.postAComment(profileIdentity, postIdentity, postMapper.fromCommentRqToCommentGatewayRq(commentRq));
+    public void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq,
+                             String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName) {
+        gatewayClient.postAComment(profileIdentity, postIdentity, postMapper.fromCommentRqToCommentGatewayRq(commentRq),
+                postAuthorIdentity, commentAuthorFirstName, commentAuthorLastName);
         log.info("Send a post comment to Gateway Service. Profile identity: " + profileIdentity);
     }
 }
