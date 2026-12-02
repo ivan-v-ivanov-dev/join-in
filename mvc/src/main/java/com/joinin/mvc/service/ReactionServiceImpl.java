@@ -21,26 +21,30 @@ public class ReactionServiceImpl implements ReactionService {
     }
 
     @Override
-    public void likeAPost(String profileIdentity, String postIdentity) {
-        gatewayClient.likeAPost(profileIdentity, postIdentity);
+    public void likeAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                          String reactionAuthorFirstName, String reactionAuthorLastName) {
+        gatewayClient.likeAPost(profileIdentity, postIdentity, postAuthorIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         log.info("User liked a post sent to Gateway service. Profile identity " + profileIdentity);
     }
 
     @Override
-    public void dislikeAPost(String profileIdentity, String postIdentity) {
-        gatewayClient.dislikeAPost(profileIdentity, postIdentity);
+    public void dislikeAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                             String reactionAuthorFirstName, String reactionAuthorLastName) {
+        gatewayClient.dislikeAPost(profileIdentity, postIdentity, postAuthorIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         log.info("User disliked a post sent to Gateway service. Profile identity " + profileIdentity);
     }
 
     @Override
-    public void hahaAPost(String profileIdentity, String postIdentity) {
-        gatewayClient.hahaAPost(profileIdentity, postIdentity);
+    public void hahaAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                          String reactionAuthorFirstName, String reactionAuthorLastName) {
+        gatewayClient.hahaAPost(profileIdentity, postIdentity, postAuthorIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         log.info("User haha a post sent to Gateway service. Profile identity " + profileIdentity);
     }
 
     @Override
-    public void angryAPost(String profileIdentity, String postIdentity) {
-        gatewayClient.angryAPost(profileIdentity, postIdentity);
+    public void angryAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                           String reactionAuthorFirstName, String reactionAuthorLastName) {
+        gatewayClient.angryAPost(profileIdentity, postIdentity, postAuthorIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         log.info("User angry a post sent to Gateway service. Profile identity " + profileIdentity);
     }
 

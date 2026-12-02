@@ -124,19 +124,31 @@ public interface GatewayClient {
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")
     void likeAPost(@PathVariable("profileIdentity") String profileIdentity,
-                   @PathVariable("postIdentity") String postIdentity);
+                   @PathVariable("postIdentity") String postIdentity,
+                   @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                   @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                   @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/dislike")
     void dislikeAPost(@PathVariable("profileIdentity") String profileIdentity,
-                      @PathVariable("postIdentity") String postIdentity);
+                      @PathVariable("postIdentity") String postIdentity,
+                      @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                      @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                      @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/haha")
     void hahaAPost(@PathVariable("profileIdentity") String profileIdentity,
-                   @PathVariable("postIdentity") String postIdentity);
+                   @PathVariable("postIdentity") String postIdentity,
+                   @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                   @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                   @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/angry")
     void angryAPost(@PathVariable("profileIdentity") String profileIdentity,
-                    @PathVariable("postIdentity") String postIdentity);
+                    @PathVariable("postIdentity") String postIdentity,
+                    @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                    @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                    @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     void likeAComment(@PathVariable("profileIdentity") String profileIdentity,

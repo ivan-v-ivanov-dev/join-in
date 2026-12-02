@@ -1085,6 +1085,8 @@
                                                     <form method="post" class="d-flex px-2">
 
                                                         <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="postAuthorIdentity" th:value="${post.authorIdentity}"/>
+                                                        <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
 
                                                         <button type="submit"
                                                                 th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/like(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
