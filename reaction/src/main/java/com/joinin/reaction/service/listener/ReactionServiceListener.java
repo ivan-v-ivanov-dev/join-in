@@ -85,7 +85,9 @@ public class ReactionServiceListener {
         CommentReaction commentReaction = (CommentReaction) message;
         log.info("New like a comment message received from Gateway service. Profile identity: " +
                 commentReaction.profileIdentity() + ". Comment identity: " + commentReaction.commentIdentity());
-        commentService.likeAComment(commentReaction.profileIdentity(), commentReaction.commentIdentity());
+        commentService.likeAComment(commentReaction.profileIdentity(), commentReaction.commentIdentity(),
+                commentReaction.commentAuthorIdentity(), commentReaction.postIdentity(),
+                commentReaction.reactionAuthorFirstName(),commentReaction.reactionAuthorLastName());
     }
 
     @KafkaListener(
@@ -95,6 +97,8 @@ public class ReactionServiceListener {
         CommentReaction commentReaction = (CommentReaction) message;
         log.info("New dislike a comment message received from Gateway service. Profile identity: " +
                 commentReaction.profileIdentity() + ". Comment identity: " + commentReaction.commentIdentity());
-        commentService.dislikeAComment(commentReaction.profileIdentity(), commentReaction.commentIdentity());
+        commentService.dislikeAComment(commentReaction.profileIdentity(), commentReaction.commentIdentity(),
+                commentReaction.commentAuthorIdentity(), commentReaction.postIdentity(),
+                commentReaction.reactionAuthorFirstName(),commentReaction.reactionAuthorLastName());
     }
 }
