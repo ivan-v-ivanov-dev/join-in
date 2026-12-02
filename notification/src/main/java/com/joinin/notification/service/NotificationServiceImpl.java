@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -46,5 +47,11 @@ public class NotificationServiceImpl implements NotificationService {
                 .stream()
                 .map(e -> notificationMapper.fromNotificationtoNotificationRpNotificationService(e, profileImages))
                 .toList();
+    }
+
+    @Override
+    public void postACommentNotification(String commentAuthorIdentity, String postIdentity, String notificationMessage, String postAuthorIdentity) {
+        Notification notification = new Notification(commentAuthorIdentity, postIdentity, notificationMessage, false, LocalDateTime.now());
+        notificationRepository.save(notification, postAuthorIdentity);
     }
 }

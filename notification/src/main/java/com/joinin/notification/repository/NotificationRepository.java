@@ -29,4 +29,8 @@ public class NotificationRepository {
         query.with(Sort.by(Sort.Direction.DESC, "createdAt"));
         return mongoTemplate.find(query, Notification.class, collection);
     }
+
+    public void save(Notification notification, String collection) {
+        mongoTemplate.insert(notification, collection);
+    }
 }

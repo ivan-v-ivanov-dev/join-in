@@ -8,4 +8,7 @@ public interface NotificationService {
     void createCollection(String collection);
 
     List<NotificationRpNotificationService> retrieveProfileNotifications(String identity);
+
+    void postACommentNotification(String commentAuthorIdentity, String postIdentity,
+                                  String notificationMessage, String postAuthorIdentity);
 }
