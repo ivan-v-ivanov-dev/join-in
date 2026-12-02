@@ -78,15 +78,19 @@ public class ReactionServiceImpl implements ReactionService {
     }
 
     @Override
-    public void likeAComment(String profileIdentity, String commentIdentity) {
-        KafkaMessage likeACommentMessage = new CommentReaction(profileIdentity, commentIdentity);
+    public void likeAComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
+                             String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName) {
+        KafkaMessage likeACommentMessage = new CommentReaction(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         kafkaTemplate.send(likeACommentTopic, likeACommentMessage);
         log.info("User liked a comment. Profile identity " + profileIdentity + ". Comment identity: " + commentIdentity);
     }
 
     @Override
-    public void dislikeAComment(String profileIdentity, String commentIdentity) {
-        KafkaMessage dislikeACommentMessage = new CommentReaction(profileIdentity, commentIdentity);
+    public void dislikeAComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
+                                String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName) {
+        KafkaMessage dislikeACommentMessage = new CommentReaction(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         kafkaTemplate.send(dislikeACommentTopic, dislikeACommentMessage);
         log.info("User disliked a comment. Profile identity " + profileIdentity + ". Comment identity: " + commentIdentity);
     }

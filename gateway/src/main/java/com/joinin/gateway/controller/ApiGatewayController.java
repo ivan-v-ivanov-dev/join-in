@@ -240,14 +240,24 @@ public class ApiGatewayController {
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     public void likeAComment(@PathVariable("profileIdentity") String profileIdentity,
-                             @PathVariable("commentIdentity") String commentIdentity) {
-        reactionService.likeAComment(profileIdentity, commentIdentity);
+                             @PathVariable("commentIdentity") String commentIdentity,
+                             @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
+                             @RequestParam("postIdentity") String postIdentity,
+                             @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                             @RequestParam("reactionAuthorLastName") String reactionAuthorLastName) {
+        reactionService.likeAComment(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
     }
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
     public void dislikeAComment(@PathVariable("profileIdentity") String profileIdentity,
-                                @PathVariable("commentIdentity") String commentIdentity) {
-        reactionService.dislikeAComment(profileIdentity, commentIdentity);
+                                @PathVariable("commentIdentity") String commentIdentity,
+                                @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
+                                @RequestParam("postIdentity") String postIdentity,
+                                @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                                @RequestParam("reactionAuthorLastName") String reactionAuthorLastName) {
+        reactionService.dislikeAComment(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
     }
 
     @GetMapping("/health")
