@@ -55,4 +55,11 @@ public class NotificationServiceImpl implements NotificationService {
         notificationRepository.createCollection(postAuthorIdentity);
         notificationRepository.save(notification, postAuthorIdentity);
     }
+
+    @Override
+    public void reactAPostNotification(String reactToPostProfileIdentity, String postIdentity, String notificationMessage, String postAuthorIdentity) {
+        Notification notification = new Notification(reactToPostProfileIdentity, postIdentity, notificationMessage, false, LocalDateTime.now());
+        notificationRepository.createCollection(postAuthorIdentity);
+        notificationRepository.save(notification, postAuthorIdentity);
+    }
 }

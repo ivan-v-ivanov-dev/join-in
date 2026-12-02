@@ -34,4 +34,44 @@ public class NotificationListener {
         notificationService.postACommentNotification(commentAPostNotification.profileIdentity(), commentAPostNotification.postIdentity(),
                 commentAPostNotification.notificationMessage(), commentAPostNotification.postAuthorIdentity());
     }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.like-a-post-notification}",
+            groupId = "${spring.kafka.group-id}")
+    public void likeAPostNotification(KafkaMessage message) {
+        Notification likeAPostMessage = (Notification) message;
+        log.info("New like a post message received from Reaction service");
+        notificationService.reactAPostNotification(likeAPostMessage.profileIdentity(), likeAPostMessage.postIdentity(),
+                likeAPostMessage.notificationMessage(), likeAPostMessage.postAuthorIdentity());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.dislike-a-post-notification}",
+            groupId = "${spring.kafka.group-id}")
+    public void dislikeAPostNotification(KafkaMessage message) {
+        Notification dislikeAPostMessage = (Notification) message;
+        log.info("New dislike a post message received from Reaction service");
+        notificationService.reactAPostNotification(dislikeAPostMessage.profileIdentity(), dislikeAPostMessage.postIdentity(),
+                dislikeAPostMessage.notificationMessage(), dislikeAPostMessage.postAuthorIdentity());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.haha-a-post-notification}",
+            groupId = "${spring.kafka.group-id}")
+    public void hahaAPostNotification(KafkaMessage message) {
+        Notification hahaAPostMessage = (Notification) message;
+        log.info("New haha a post message received from Reaction service");
+        notificationService.reactAPostNotification(hahaAPostMessage.profileIdentity(), hahaAPostMessage.postIdentity(),
+                hahaAPostMessage.notificationMessage(), hahaAPostMessage.postAuthorIdentity());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.angry-a-post-notification}",
+            groupId = "${spring.kafka.group-id}")
+    public void angryAPostNotification(KafkaMessage message) {
+        Notification angryAPostMessage = (Notification) message;
+        log.info("New angry a post message received from Reaction service");
+        notificationService.reactAPostNotification(angryAPostMessage.profileIdentity(), angryAPostMessage.postIdentity(),
+                angryAPostMessage.notificationMessage(), angryAPostMessage.postAuthorIdentity());
+    }
 }

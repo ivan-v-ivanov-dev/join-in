@@ -20,6 +20,10 @@ spring:
     topic:
       new-registered-user-info: new-registered-user-info
       post-a-comment-notification: post-a-comment-notification
+      like-a-post-notification: like-a-post-notification
+      dislike-a-post-notification: dislike-a-post-notification
+      haha-a-post-notification: haha-a-post-notification
+      angry-a-post-notification: angry-a-post-notification
 
 #Media service Feign client
 media:
