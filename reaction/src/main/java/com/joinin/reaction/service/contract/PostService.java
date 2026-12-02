@@ -9,11 +9,15 @@ public interface PostService {
 
     int retrievePostsReactionsCountByProfileIdentity(String identity);
 
-    void likeAPost(String profileIdentity, String postIdentity);
+    void likeAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                   String reactionAuthorFirstName, String reactionAuthorLastName);
 
-    void dislikeAPost(String profileIdentity, String postIdentity);
+    void dislikeAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                      String reactionAuthorFirstName, String reactionAuthorLastName);
 
-    void hahaAPost(String profileIdentity, String postIdentity);
+    void hahaAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                   String reactionAuthorFirstName, String reactionAuthorLastName);
 
-    void angryAPost(String profileIdentity, String postIdentity);
+    void angryAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                    String reactionAuthorFirstName, String reactionAuthorLastName);
 }

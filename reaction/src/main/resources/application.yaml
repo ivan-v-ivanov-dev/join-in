@@ -21,6 +21,10 @@ spring:
       angry-a-post: angry-a-post
       like-a-comment: like-a-comment
       dislike-a-comment: dislike-a-comment
+      like-a-post-notification: like-a-post-notification
+      dislike-a-post-notification: dislike-a-post-notification
+      haha-a-post-notification: haha-a-post-notification
+      angry-a-post-notification: angry-a-post-notification
 
 #Post service Feign client
 post:

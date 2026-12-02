@@ -37,7 +37,9 @@ public class ReactionServiceListener {
         PostReaction likePostReaction = (PostReaction) message;
         log.info("New like a post message received from Gateway service. Profile identity: " +
                 likePostReaction.profileIdentity() + ". Post identity: " + likePostReaction.postIdentity());
-        postService.likeAPost(likePostReaction.profileIdentity(), likePostReaction.postIdentity());
+        postService.likeAPost(likePostReaction.profileIdentity(), likePostReaction.postIdentity(),
+                likePostReaction.postAuthorIdentity(), likePostReaction.reactionAuthorFirstName(),
+                likePostReaction.reactionAuthorLastName());
     }
 
     @KafkaListener(
@@ -47,7 +49,9 @@ public class ReactionServiceListener {
         PostReaction dislikePostReaction = (PostReaction) message;
         log.info("New dislike a post message received from Gateway service. Profile identity: " +
                 dislikePostReaction.profileIdentity() + ". Post identity: " + dislikePostReaction.postIdentity());
-        postService.dislikeAPost(dislikePostReaction.profileIdentity(), dislikePostReaction.postIdentity());
+        postService.dislikeAPost(dislikePostReaction.profileIdentity(), dislikePostReaction.postIdentity(),
+                dislikePostReaction.postAuthorIdentity(), dislikePostReaction.reactionAuthorFirstName(),
+                dislikePostReaction.reactionAuthorLastName());
     }
 
     @KafkaListener(
@@ -57,7 +61,9 @@ public class ReactionServiceListener {
         PostReaction hahaPostReaction = (PostReaction) message;
         log.info("New haha a post message received from Gateway service. Profile identity: " +
                 hahaPostReaction.profileIdentity() + ". Post identity: " + hahaPostReaction.postIdentity());
-        postService.hahaAPost(hahaPostReaction.profileIdentity(), hahaPostReaction.postIdentity());
+        postService.hahaAPost(hahaPostReaction.profileIdentity(), hahaPostReaction.postIdentity(),
+                hahaPostReaction.postAuthorIdentity(), hahaPostReaction.reactionAuthorFirstName(),
+                hahaPostReaction.reactionAuthorLastName());
     }
 
     @KafkaListener(
@@ -67,7 +73,9 @@ public class ReactionServiceListener {
         PostReaction angryPostReaction = (PostReaction) message;
         log.info("New angry a post message received from Gateway service. Profile identity: " +
                 angryPostReaction.profileIdentity() + ". Post identity: " + angryPostReaction.postIdentity());
-        postService.angryAPost(angryPostReaction.profileIdentity(), angryPostReaction.postIdentity());
+        postService.angryAPost(angryPostReaction.profileIdentity(), angryPostReaction.postIdentity(),
+                angryPostReaction.postAuthorIdentity(), angryPostReaction.reactionAuthorFirstName(),
+                angryPostReaction.reactionAuthorLastName());
     }
 
     @KafkaListener(
