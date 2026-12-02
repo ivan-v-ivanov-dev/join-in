@@ -190,8 +190,12 @@ public class ApiGatewayController {
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
     public void postAComment(@PathVariable("profileIdentity") String profileIdentity,
                              @PathVariable("postIdentity") String postIdentity,
-                             @RequestBody CommentGatewayRq commentGatewayRq) {
-        postService.postAComment(profileIdentity, postIdentity, commentGatewayRq);
+                             @RequestBody CommentGatewayRq commentGatewayRq,
+                             @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                             @RequestParam("commentAuthorFirstName") String commentAuthorFirstName,
+                             @RequestParam("commentAuthorLastName") String commentAuthorLastName) {
+        postService.postAComment(profileIdentity, postIdentity, commentGatewayRq,
+                postAuthorIdentity, commentAuthorFirstName, commentAuthorLastName);
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")

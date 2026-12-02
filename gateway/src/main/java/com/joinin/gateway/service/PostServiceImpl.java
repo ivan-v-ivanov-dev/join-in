@@ -6,7 +6,6 @@ import com.join_in.common_models.PostRpGatewayService;
 import com.join_in.common_models.PostRpPostService;
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.Comment;
-import com.join_in.kafka_models.messages.CommentReaction;
 import com.join_in.kafka_models.messages.Post;
 import com.joinin.gateway.mapper.PostMapper;
 import com.joinin.gateway.service.contract.PostService;
@@ -75,8 +74,10 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq) {
-        KafkaMessage commentMessage = new Comment(profileIdentity, postIdentity, commentGatewayRq.content());
+    public void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq,
+                             String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName) {
+        KafkaMessage commentMessage = new Comment(profileIdentity, postIdentity, commentGatewayRq.content(),
+                postAuthorIdentity, commentAuthorFirstName, commentAuthorLastName);
         kafkaTemplate.send(postACommentTopic, commentMessage);
         log.info("Post a new comment message sent to Post service. Profile identity: " + profileIdentity);
     }

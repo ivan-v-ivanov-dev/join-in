@@ -3,6 +3,7 @@ package com.joinin.gateway.service.contract;
 import com.join_in.common_models.CommentGatewayRq;
 import com.join_in.common_models.PostGatewayRq;
 import com.join_in.common_models.PostRpGatewayService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -17,6 +18,7 @@ public interface PostService {
 
     void postAPost(String identity, PostGatewayRq postGatewayRq);
 
-    void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq);
+    void postAComment(String profileIdentity, String postIdentity, CommentGatewayRq commentGatewayRq,
+                      String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName);
 
 }
