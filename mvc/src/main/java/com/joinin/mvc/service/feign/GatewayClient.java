@@ -152,9 +152,17 @@ public interface GatewayClient {
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     void likeAComment(@PathVariable("profileIdentity") String profileIdentity,
-                      @PathVariable("commentIdentity") String commentIdentity);
+                      @PathVariable("commentIdentity") String commentIdentity,
+                      @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
+                      @RequestParam("postIdentity") String postIdentity,
+                      @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                      @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
     void dislikeAComment(@PathVariable("profileIdentity") String profileIdentity,
-                         @PathVariable("commentIdentity") String commentIdentity);
+                         @PathVariable("commentIdentity") String commentIdentity,
+                         @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
+                         @RequestParam("postIdentity") String postIdentity,
+                         @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                         @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
 }

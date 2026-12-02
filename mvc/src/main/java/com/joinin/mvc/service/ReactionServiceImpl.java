@@ -49,14 +49,18 @@ public class ReactionServiceImpl implements ReactionService {
     }
 
     @Override
-    public void likeComment(String profileIdentity, String commentIdentity) {
-        gatewayClient.likeAComment(profileIdentity, commentIdentity);
+    public void likeComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
+                            String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName) {
+        gatewayClient.likeAComment(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         log.info("User liked a comment sent to Gateway service. Profile identity " + profileIdentity);
     }
 
     @Override
-    public void dislikeComment(String profileIdentity, String commentIdentity) {
-        gatewayClient.dislikeAComment(profileIdentity, commentIdentity);
+    public void dislikeComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
+                               String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName) {
+        gatewayClient.dislikeAComment(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
         log.info("User disliked a comment sent to Gateway service. Profile identity " + profileIdentity);
     }
 }

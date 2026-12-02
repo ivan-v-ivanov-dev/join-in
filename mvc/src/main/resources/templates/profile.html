@@ -1559,6 +1559,10 @@
                                                                         <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/like(profileIdentity=${profile.identity}, commentIdentity=${comment.commentIdentity})}"
                                                                               method="post" class="d-inline">
                                                                             <input type="hidden" name="redirectTo" value="profile"/>
+                                                                            <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
+                                                                            <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
+                                                                            <input type="hidden" name="reactionAuthorNames" th:value="|${profile.firstName} ${profile.lastName}|"/>
+
                                                                             <button type="submit" name="reaction" value="LIKE" class="btn btn-link p-0 text-decoration-none">
                                                                                 Like <span th:text="${comment.likeCount}">0</span>
                                                                             </button>
@@ -1567,6 +1571,10 @@
                                                                         <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/dislike(profileIdentity=${profile.identity}, commentIdentity=${comment.commentIdentity})}"
                                                                               method="post" class="d-inline">
                                                                             <input type="hidden" name="redirectTo" value="profile"/>
+                                                                            <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
+                                                                            <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
+                                                                            <input type="hidden" name="reactionAuthorNames" th:value="|${profile.firstName} ${profile.lastName}|"/>
+                                                                            
                                                                             <button type="submit" name="reaction" value="DISLIKE" class="btn btn-link p-0 text-decoration-none">
                                                                                 Dislike <span th:text="${comment.dislikeCount}">0</span>
                                                                             </button>

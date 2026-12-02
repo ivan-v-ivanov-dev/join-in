@@ -15,7 +15,9 @@ public interface ReactionService {
     void angryAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
                     String reactionAuthorFirstName, String reactionAuthorLastName);
 
-    void likeComment(String profileIdentity, String commentIdentity);
+    void likeComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
+                     String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName);
 
-    void dislikeComment(String profileIdentity, String commentIdentity);
+    void dislikeComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
+                        String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName);
 }

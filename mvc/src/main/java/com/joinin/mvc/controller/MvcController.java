@@ -256,8 +256,13 @@ public class MvcController {
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
     public String likeComment(@PathVariable String profileIdentity,
                               @PathVariable String commentIdentity,
+                              @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
+                              @RequestParam("postIdentity") String postIdentity,
+                              @RequestParam("reactionAuthorNames") String reactionAuthorNames,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
-        reactionService.likeComment(profileIdentity, commentIdentity);
+        String[] names = reactionAuthorNames.trim().split("\\s+", 2);
+        reactionService.likeComment(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
                 "redirect:/profile/" + profileIdentity;
@@ -266,8 +271,13 @@ public class MvcController {
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
     public String dislikeComment(@PathVariable String profileIdentity,
                                  @PathVariable String commentIdentity,
+                                 @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
+                                 @RequestParam("postIdentity") String postIdentity,
+                                 @RequestParam("reactionAuthorNames") String reactionAuthorNames,
                                  @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
-        reactionService.dislikeComment(profileIdentity, commentIdentity);
+        String[] names = reactionAuthorNames.trim().split("\\s+", 2);
+        reactionService.dislikeComment(profileIdentity, commentIdentity, commentAuthorIdentity,
+                postIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
                 "redirect:/profile/" + profileIdentity;
