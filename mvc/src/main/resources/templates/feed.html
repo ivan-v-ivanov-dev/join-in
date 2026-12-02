@@ -1223,6 +1223,9 @@
                                       method="post">
 
                                     <input type="hidden" name="redirectTo" value="feed"/>
+                                    <input type="hidden" name="postAuthorIdentity" th:value="${post.authorIdentity}"/>
+                                    <input type="hidden" name="commentAuthorFirstName" th:value="${profile.firstName}"/>
+                                    <input type="hidden" name="commentAuthorLastName" th:value="${profile.lastName}"/>
 
                                     <input type="text"
                                            name="content"
