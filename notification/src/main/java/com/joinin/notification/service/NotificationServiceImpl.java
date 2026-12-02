@@ -52,6 +52,7 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     public void postACommentNotification(String commentAuthorIdentity, String postIdentity, String notificationMessage, String postAuthorIdentity) {
         Notification notification = new Notification(commentAuthorIdentity, postIdentity, notificationMessage, false, LocalDateTime.now());
+        notificationRepository.createCollection(postAuthorIdentity);
         notificationRepository.save(notification, postAuthorIdentity);
     }
 }
