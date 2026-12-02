@@ -42,29 +42,37 @@ public class ReactionServiceImpl implements ReactionService {
     }
 
     @Override
-    public void likeAPost(String profileIdentity, String postIdentity) {
-        KafkaMessage likeAPostMessage = new PostReaction(profileIdentity, postIdentity);
+    public void likeAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                          String reactionAuthorFirstName, String reactionAuthorLastName) {
+        KafkaMessage likeAPostMessage = new PostReaction(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
         kafkaTemplate.send(likeAPostTopic, likeAPostMessage);
         log.info("User liked a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
     }
 
     @Override
-    public void dislikeAPost(String profileIdentity, String postIdentity) {
-        KafkaMessage dislikeAPostMessage = new PostReaction(profileIdentity, postIdentity);
+    public void dislikeAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                             String reactionAuthorFirstName, String reactionAuthorLastName) {
+        KafkaMessage dislikeAPostMessage = new PostReaction(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
         kafkaTemplate.send(dislikeAPostTopic, dislikeAPostMessage);
         log.info("User disliked a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
     }
 
     @Override
-    public void hahaAPost(String profileIdentity, String postIdentity) {
-        KafkaMessage hahaAPostMessage = new PostReaction(profileIdentity, postIdentity);
+    public void hahaAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                          String reactionAuthorFirstName, String reactionAuthorLastName) {
+        KafkaMessage hahaAPostMessage = new PostReaction(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
         kafkaTemplate.send(hahaAPostTopic, hahaAPostMessage);
         log.info("User haha a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
     }
 
     @Override
-    public void angryAPost(String profileIdentity, String postIdentity) {
-        KafkaMessage angryAPostMessage = new PostReaction(profileIdentity, postIdentity);
+    public void angryAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
+                           String reactionAuthorFirstName, String reactionAuthorLastName) {
+        KafkaMessage angryAPostMessage = new PostReaction(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
         kafkaTemplate.send(angryAPostTopic, angryAPostMessage);
         log.info("User angry a post. Profile identity " + profileIdentity + ". Post identity: " + postIdentity);
     }

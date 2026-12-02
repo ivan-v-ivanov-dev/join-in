@@ -200,26 +200,42 @@ public class ApiGatewayController {
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")
     public void likeAPost(@PathVariable("profileIdentity") String profileIdentity,
-                          @PathVariable("postIdentity") String postIdentity) {
-        reactionService.likeAPost(profileIdentity, postIdentity);
+                          @PathVariable("postIdentity") String postIdentity,
+                          @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                          @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                          @RequestParam("reactionAuthorLastName") String reactionAuthorLastName) {
+        reactionService.likeAPost(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/dislike")
     public void dislikeAPost(@PathVariable("profileIdentity") String profileIdentity,
-                             @PathVariable("postIdentity") String postIdentity) {
-        reactionService.dislikeAPost(profileIdentity, postIdentity);
+                             @PathVariable("postIdentity") String postIdentity,
+                             @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                             @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                             @RequestParam("reactionAuthorLastName") String reactionAuthorLastName) {
+        reactionService.dislikeAPost(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/haha")
     public void hahaAPost(@PathVariable("profileIdentity") String profileIdentity,
-                          @PathVariable("postIdentity") String postIdentity) {
-        reactionService.hahaAPost(profileIdentity, postIdentity);
+                          @PathVariable("postIdentity") String postIdentity,
+                          @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                          @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                          @RequestParam("reactionAuthorLastName") String reactionAuthorLastName) {
+        reactionService.hahaAPost(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/angry")
     public void angryAPost(@PathVariable("profileIdentity") String profileIdentity,
-                           @PathVariable("postIdentity") String postIdentity) {
-        reactionService.angryAPost(profileIdentity, postIdentity);
+                           @PathVariable("postIdentity") String postIdentity,
+                           @RequestParam("postAuthorIdentity") String postAuthorIdentity,
+                           @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
+                           @RequestParam("reactionAuthorLastName") String reactionAuthorLastName) {
+        reactionService.angryAPost(profileIdentity, postIdentity, postAuthorIdentity,
+                reactionAuthorFirstName, reactionAuthorLastName);
     }
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
