@@ -50,7 +50,7 @@ public class PostController {
         return postService.retrieveProfileFeedPosts(identity);
     }
 
-    @GetMapping("/group/identity/posts-count")
+    @GetMapping("/group/{identity}/posts-count")
     public int retrieveGroupPostsCount(@PathVariable("identity") String identity) {
         return postService.retrieveGroupPostsCount(identity);
     }
