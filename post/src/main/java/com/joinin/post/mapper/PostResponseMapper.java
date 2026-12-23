@@ -16,6 +16,37 @@ public class PostResponseMapper {
     private final PollOptionResponseMapper pollOptionResponseMapper;
     private final PostedAgoFormatter postedAgoFormatter;
 
+    public PostRpPostService fromPostByGroupEntityToPostRpPostService(
+            PostByGroupEntity postEntity,
+            String postImage,
+            List<CommentRpPostService> comments,
+            List<ProfileImageRpMediaService> profileImages,
+            List<ProfileRpProfileNamesProfileService> profileNames,
+            List<PostReactionsCountRpReactionService> postReactionsCount) {
+
+        PostByGroupKey primaryKey = postEntity.getKey();
+
+        return mapToPostResponse(
+                primaryKey.getPostIdentity(),
+                postEntity.getAuthorIdentity(),
+                primaryKey.getCreatedAt(),
+                primaryKey.getGroupIdentity(),
+                postEntity.getContent(),
+                postEntity.isHasText(),
+                postEntity.isHasImage(),
+                postEntity.isHasVideo(),
+                postEntity.isPoll(),
+                postEntity.getYoutubeUrl(),
+                postEntity.getPollQuestion(),
+                postEntity.getPollOptions(),
+                postImage,
+                comments,
+                profileImages,
+                profileNames,
+                postReactionsCount
+        );
+    }
+
     public PostRpPostService fromPostByAuthortoPostRpPostService(
             PostByAuthorEntity postEntity,
             String postImage,

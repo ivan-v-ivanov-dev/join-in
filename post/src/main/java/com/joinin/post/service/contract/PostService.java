@@ -19,4 +19,6 @@ public interface PostService {
                       String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName);
 
     int retrieveGroupPostsCount(String identity);
+
+    List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(String identity);
 }

@@ -202,4 +202,40 @@ public class PostServiceImpl implements PostService {
         log.info("Retrieve group posts count. Group identity: " + identity);
         return groupPostsCount;
     }
+
+    @Override
+    public List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(String identity) {
+        List<PostByGroupEntity> groupPosts = postByGroupRepository.findAllByGroupIdentity(identity);
+        log.info("Retrieve posts by group identity: " + identity);
+
+        List<String> profileIdentities = groupPosts.stream().map(PostByGroupEntity::getAuthorIdentity).toList();
+        List<ProfileImageRpMediaService> profileImages = mediaServiceClient.retrieveProfileImagesForProfiles(profileIdentities);
+        List<ProfileRpProfileNamesProfileService> profileNames = profileServiceClient.retrieveProfilesNames(profileIdentities);
+        List<String> postsIdentities = groupPosts.stream().map(e -> e.getKey().getPostIdentity()).toList();
+        List<PostReactionsCountRpReactionService> postReactionsCount = reactionServiceClient.retrievePostReactionsCount(postsIdentities);
+
+        List<PostRpPostService> posts = groupPosts.stream()
+                .map(postEntity -> {
+                    String postIdentity = postEntity.getKey().getPostIdentity();
+                    String postImage = null;
+                    if (postEntity.isHasImage()) {
+                        postImage = mediaServiceClient.retrievePostImage(postIdentity);
+                    }
+                    List<CommentByPostEntity> commentEntities = commentByPostRepository.findByPostIdentity(postIdentity);
+                    List<String> commentAuthorIdentities = commentEntities.stream().map(CommentByPostEntity::getAuthorIdentity).toList();
+                    List<ProfileImageRpMediaService> profileImagesRpMediaServices = mediaServiceClient.retrieveProfileImagesForProfiles(commentAuthorIdentities);
+                    List<ProfileRpProfileNamesProfileService> commentProfileNames = profileServiceClient.retrieveProfilesNames(commentAuthorIdentities);
+                    List<String> commentIdentities = commentEntities.stream().map(e -> e.getPrimaryKey().getCommentIdentity()).toList();
+                    List<CommentReactionsCountRpReactionService> commentReactionsCount = reactionServiceClient.retrieveCommentsReactionsCount(commentIdentities);
+                    List<CommentRpPostService> commentRpPostServices = commentEntities
+                            .stream()
+                            .map(e -> commentResponseMapper.fromCommentEntitytoCommentRpPostService(e, profileImagesRpMediaServices, commentProfileNames, commentReactionsCount))
+                            .toList();
+                    return postResponseMapper.fromPostByGroupEntityToPostRpPostService(postEntity, postImage, commentRpPostServices, profileImages, profileNames, postReactionsCount);
+                })
+                .toList();
+        log.info("Retrieve comments for all posts");
+
+        return posts;
+    }
 }

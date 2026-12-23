@@ -54,4 +54,9 @@ public class PostController {
     public int retrieveGroupPostsCount(@PathVariable("identity") String identity) {
         return postService.retrieveGroupPostsCount(identity);
     }
+
+    @GetMapping("/group/{identity}/posts")
+    public List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(@PathVariable String identity) {
+        return postService.retrieveGroupsPostsByGroupIdentity(identity);
+    }
 }
