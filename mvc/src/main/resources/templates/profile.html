@@ -914,7 +914,7 @@
 
                                                     <li th:each="group : ${groups}">
 
-                                                        <a th:href="@{/groups/{identity}(identity=${group.identity})}">
+                                                        <a th:href="@{/profile/{identity}/group/{groupIdentity}(identity=${profile.identity}, groupIdentity=${group.identity})}">
                                                             <img th:src="${group.image}"
                                                                  th:alt="${group.name}"
                                                                  loading="lazy"

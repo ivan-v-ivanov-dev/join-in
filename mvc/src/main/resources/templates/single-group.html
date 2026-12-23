@@ -622,115 +622,27 @@
     <div class="sidebar-footer"></div>
 </aside>
 
-<div class="sidebar-body pt-0 data-scrollbar">
-    <div class="sidebar-list">
-
-        <ul class="navbar-nav iq-main-menu" id="sidebar-menu">
-            <li class="nav-item static-item">
-                <a class="nav-link static-item disabled" href="#" tabindex="-1">
-                    <span class="default-icon">MENU</span>
-                    <span class="mini-icon" data-bs-toggle="tooltip" title="Social" data-bs-placement="right">-</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link " aria-current="page"
-                   href="../dashboard/index.html">
-                    <i class="icon material-symbols-outlined">
-                        newspaper
-                    </i>
-                    <span class="item-name">Newsfeed</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link"
-                   href="../app/profile-list.html">
-                    <i class="icon material-symbols-outlined">person</i>
-                    <span class="item-name">Profile</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link"
-                   href="../dashboard/friend-request.html">
-                    <i class="icon material-symbols-outlined">people</i>
-                    <span class="item-name">Friend Requests</span>
-
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link " aria-current="page"
-                   href="../dashboard/notification.html">
-                    <i class="icon material-symbols-outlined">
-                        notifications
-                    </i>
-                    <span class="item-name">Notification</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link " aria-current="page"
-                   href="../app/group.html">
-                    <i class="icon material-symbols-outlined">
-                        groups
-                    </i>
-                    <span class="item-name">Groups</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link " aria-current="page"
-                   href="../app/chat.html" target="_blank">
-                    <i class="icon material-symbols-outlined">
-                        message
-                    </i>
-                    <span class="item-name">Chat</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link " aria-current="page"
-                   href="../dashboard/birthday.html">
-                    <i class="icon material-symbols-outlined">
-                        cake
-                    </i>
-                    <span class="item-name">Birthday</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link"
-                   href="../dashboard/store-category-list.html">
-                    <i class="icon material-symbols-outlined">storefront</i>
-                    <i class="sidenav-mini-icon">CL</i>
-                    <span class="item-name">Marketplace</span></a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link"
-                   href="../dashboard/pages-faq.html">
-                    <i class="icon material-symbols-outlined">assignment</i>
-                    <i class="sidenav-mini-icon">F</i>
-                    <span class="item-name">Faq</span></a>
-            </li>
-        </ul>
-
-    </div>
-</div>
-<div class="sidebar-footer"></div>
-</aside>
 <div>
 
-    <div class="position-relative">
+    <style>
+        .group-banner {
+            margin: 0 218px; /* keeps the banner between the two sidebars */
+        }
+
+        @media (max-width: 1199px) {
+            .group-banner {
+                margin: 0;
+            }
+        }
+    </style>
+
+    <div class="group-banner position-relative overflow-hidden">
 
         <img src="../assets/images/page-img/profile-bg1.jpg"
              th:src="${group.image}"
              th:alt="${group.name}"
              alt="group-background"
-             class="position-relative w-100 h-100"
-             style="object-fit:contain;">
+             class="d-block w-100 h-auto">
 
         <div class="position-absolute top-0 start-0 w-100 h-100"
              style="background:linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.15));">
@@ -744,15 +656,15 @@
 
             <div class="d-flex justify-content-center gap-2">
 
-         <span class="badge bg-light text-dark px-3 py-2"
-               th:text="${groupsMembersCount} + (${groupsMembersCount == 1} ? ' Member' : ' Members')">>
-            1,245 Members
-         </span>
+            <span class="badge bg-light text-dark px-3 py-2"
+                  th:text="${groupsMembersCount} + (${groupsMembersCount == 1} ? ' Member' : ' Members')">
+                1,245 Members
+            </span>
 
-         <span class="badge bg-light text-dark px-3 py-2"
-               th:text="${groupsPostsCount} + (${groupsPostsCount == 1} ? ' Post' : ' Posts')">>
-            8,732 Posts
-         </span>
+                <span class="badge bg-light text-dark px-3 py-2"
+                      th:text="${groupsPostsCount} + (${groupsPostsCount == 1} ? ' Post' : ' Posts')">
+                8,732 Posts
+            </span>
 
             </div>
 
