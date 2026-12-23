@@ -174,4 +174,7 @@ public interface GatewayClient {
 
     @GetMapping("/group/{groupIdentity}")
     GroupRpGatewayService retrieveGroup(@PathVariable("groupIdentity") String groupIdentity);
+
+    @GetMapping("/group/{identity}/posts")
+    List<PostRpGatewayService> retrieveGroupsPostsByGroupIdentity(@PathVariable String identity);
 }

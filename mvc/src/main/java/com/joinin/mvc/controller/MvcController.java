@@ -299,6 +299,7 @@ public class MvcController {
             model.addAttribute("group", groupService.retrieveGroup(groupIdentity));
             model.addAttribute("groupsPostsCount", postService.retrieveGroupPostsCount(groupIdentity));
             model.addAttribute("groupsMembersCount", groupService.retrieveGroupMembersCount(groupIdentity));
+            model.addAttribute("posts", postService.retrieveGroupsPostsByGroupIdentity(groupIdentity));
             return "single-group";
         } catch (ResourceAccessException resourceAccessException) {
             model.addAttribute("error", resourceAccessException.getMessage());

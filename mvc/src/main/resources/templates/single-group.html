@@ -16,14 +16,11 @@
           th:href="@{https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200}"/>
     <link th:href="@{https://fonts.googleapis.com/css?family=Poppins:300,400,500,700&display=swap}" rel="stylesheet">
     <link th:href="@{https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap}" rel="stylesheet">
-
     <link rel="stylesheet" th:href="@{/assets/vendor/flatpickr/dist/flatpickr.min.css}"/>
-
     <link rel="stylesheet" th:href="@{/assets/vendor/sweetalert2/dist/sweetalert2.min.css}"/>
-
     <link rel="stylesheet" th:href="@{/assets/vendor/vanillajs-datepicker/dist/css/datepicker.min.css}">
-
     <link rel="stylesheet" th:href="@{/assets/css/customizer.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/post.css}">
 </head>
 
 <body class="  ">
@@ -679,1285 +676,638 @@
                 <div class="col-lg-8">
 
                     <div class="col-sm-12">
-                        <div id="post-modal-data" class="card card-block card-stretch card-height">
-
+                        <div id="post-modal-data" class="card">
                             <div class="card-header d-flex justify-content-between">
                                 <div class="header-title">
                                     <h4 class="card-title">Create Post</h4>
                                 </div>
                             </div>
-
                             <div class="card-body">
                                 <div class="d-flex align-items-center">
                                     <div class="user-img">
-                                        <img src="../assets/images/user/1.jpg" alt="userimg"
-                                             class="avatar-60 rounded-circle" loading="lazy">
+                                        <img th:src="${profileImage}" alt="userimg"
+                                             class="avatar-60 rounded-circle">
                                     </div>
-
-                                    <form class="post-text ms-3 w-100"
-                                          data-bs-toggle="modal"
-                                          data-bs-target="#post-modal"
-                                          action="javascript:void(0);">
-                                        <input type="text"
-                                               class="form-control rounded"
+                                    <form class="post-text ms-3 w-100 " data-bs-toggle="modal"
+                                          data-bs-target="#post-modal" action="#">
+                                        <input type="text" class="form-control rounded"
                                                placeholder="Write something here..."
                                                style="border:none;">
                                     </form>
                                 </div>
                                 <hr>
+
                             </div>
 
-                            <div class="modal fade" id="post-modal" tabindex="-1"
-                                 aria-labelledby="post-modalLabel" aria-hidden="true">
+                            <div class="modal fade"
+                                 id="post-modal"
+                                 tabindex="-1"
+                                 aria-labelledby="post-modalLabel"
+                                 aria-hidden="true">
 
-                                <div class="modal-dialog modal-fullscreen-sm-down">
+                                <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+
                                     <div class="modal-content">
 
+                                        <!-- ==================== HEADER ==================== -->
+
                                         <div class="modal-header">
-                                            <h5 class="modal-title" id="post-modalLabel">Create Post</h5>
-                                            <a href="javascript:void(0);" class="lh-1" data-bs-dismiss="modal">
-                                                <span class="material-symbols-outlined">close</span>
+
+                                            <h5 class="modal-title"
+                                                id="post-modalLabel">
+                                                Create Post
+                                            </h5>
+
+                                            <a href="javascript:void(0);"
+                                               class="lh-1"
+                                               data-bs-dismiss="modal">
+
+                    <span class="material-symbols-outlined">
+                        close
+                    </span>
+
                                             </a>
+
                                         </div>
 
-                                        <form action="/posts/create" method="post" enctype="multipart/form-data">
 
-                                            <div class="modal-body">
+                                        <!-- ==================== BODY ==================== -->
+
+                                        <div class="modal-body" style="max-height: 75vh; overflow-y: auto;">
+
+                                            <form id="createPostForm"
+                                                  th:action="@{/profile/{identity}/post(identity=${profileIdentity})}"
+                                                  method="post"
+                                                  enctype="multipart/form-data">
+
+
+                                                <!-- ==================== POST TEXT ==================== -->
 
                                                 <div class="d-flex align-items-center">
+
                                                     <div class="user-img">
-                                                        <img src="../assets/images/user/1.jpg" alt="userimg"
+
+                                                        <img th:src="${profileImage}"
+                                                             alt="userimg"
                                                              class="avatar-60 rounded-circle img-fluid"
                                                              loading="lazy">
+
                                                     </div>
 
+
                                                     <div class="post-text ms-3 w-100">
+
                                                         <input type="text"
+                                                               id="postContent"
                                                                name="content"
                                                                class="form-control rounded"
                                                                placeholder="Write something here..."
                                                                style="border:none;">
+
                                                     </div>
+
                                                 </div>
+
 
                                                 <hr>
 
+
+                                                <!-- ==================== PHOTO / VIDEO ==================== -->
+
                                                 <ul class="row list-unstyled g-3 m-0">
 
+
+                                                    <!-- PHOTO -->
+
                                                     <li class="col-md-6">
-                                                        <label class="bg-soft-primary rounded p-3 w-100 h-100 d-flex flex-column justify-content-center"
+
+                                                        <label id="photoContainer"
+                                                               class="bg-soft-primary rounded p-3 w-100 h-100 d-flex flex-column justify-content-center"
                                                                style="min-height:140px; cursor:pointer;">
 
-                                                            <span class="material-symbols-outlined mb-2">photo_camera</span>
+                                <span class="material-symbols-outlined mb-2">
+                                    photo_camera
+                                </span>
 
-                                                            <span class="fw-bold">Photo</span>
-                                                            <small>Upload image from your computer</small>
+                                                            <span class="fw-bold">
+                                    Photo
+                                </span>
+
+                                                            <small>
+                                                                Upload image from your computer
+                                                            </small>
+
 
                                                             <input type="file"
                                                                    id="imageInput"
                                                                    name="image"
                                                                    accept="image/*"
                                                                    class="d-none">
+
                                                         </label>
+
                                                     </li>
 
+
+                                                    <!-- YOUTUBE -->
+
                                                     <li class="col-md-6">
-                                                        <div class="bg-soft-primary rounded p-3 h-100"
+
+                                                        <div id="youtubeContainer"
+                                                             class="bg-soft-primary rounded p-3 h-100"
                                                              style="min-height:140px;">
 
-                                                            <span class="material-symbols-outlined mb-2">smart_display</span>
+                                <span class="material-symbols-outlined mb-2">
+                                    smart_display
+                                </span>
 
                                                             <div class="fw-bold mb-2">
                                                                 YouTube Video
                                                             </div>
+
 
                                                             <input type="url"
                                                                    id="youtubeInput"
                                                                    name="youtubeUrl"
                                                                    class="form-control"
                                                                    placeholder="https://www.youtube.com/watch?v=...">
+
                                                         </div>
+
                                                     </li>
 
                                                 </ul>
 
+
                                                 <hr>
 
-                                                <button type="submit" class="btn btn-primary d-block w-100 mt-3">
+
+                                                <!-- ==================== POLL ==================== -->
+
+                                                <div id="pollContainer">
+
+                                                    <div class="fw-bold mb-2">
+                                                        Add poll question
+                                                    </div>
+
+
+                                                    <!-- POLL QUESTION -->
+
+                                                    <input type="text"
+                                                           id="pollQuestion"
+                                                           name="pollQuestion"
+                                                           class="form-control"
+                                                           placeholder="Enter your poll question">
+
+
+                                                    <!-- POLL OPTIONS -->
+
+                                                    <div id="pollOptionsContainer"
+                                                         class="mt-3">
+
+
+                                                        <!-- OPTION 1 -->
+
+                                                        <div class="poll-option-row d-flex align-items-center gap-2 mb-2">
+
+                                                            <input type="text"
+                                                                   name="pollOptions"
+                                                                   class="form-control poll-option-input"
+                                                                   placeholder="Option 1">
+
+                                                            <button type="button"
+                                                                    class="btn btn-outline-danger remove-poll-option">
+
+                                    <span class="material-symbols-outlined">
+                                        close
+                                    </span>
+
+                                                            </button>
+
+                                                        </div>
+
+
+                                                        <!-- OPTION 2 -->
+
+                                                        <div class="poll-option-row d-flex align-items-center gap-2 mb-2">
+
+                                                            <input type="text"
+                                                                   name="pollOptions"
+                                                                   class="form-control poll-option-input"
+                                                                   placeholder="Option 2">
+
+                                                            <button type="button"
+                                                                    class="btn btn-outline-danger remove-poll-option">
+
+                                    <span class="material-symbols-outlined">
+                                        close
+                                    </span>
+
+                                                            </button>
+
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <!-- ADD OPTION -->
+
+                                                    <button type="button"
+                                                            id="addPollOption"
+                                                            class="btn btn-outline-primary mt-1">
+
+                            <span class="material-symbols-outlined align-middle">
+                                add
+                            </span>
+
+                                                        Add option
+
+                                                    </button>
+
+                                                </div>
+
+
+                                                <hr>
+
+
+                                                <!-- ==================== SUBMIT ==================== -->
+
+                                                <button type="submit"
+                                                        class="btn btn-primary d-block w-100 mt-3">
+
                                                     Post
+
                                                 </button>
 
-                                            </div>
+                                            </form>
 
-                                        </form>
+                                        </div>
 
                                     </div>
+
                                 </div>
+
                             </div>
 
                         </div>
                     </div>
 
-                    <div class="card">
+                    <!-- 1st post -->
+                    <div class="card"
+                         th:each="post : ${posts}">
+
                         <div class="card-body">
                             <div class="post-item">
+
+                                <!-- ==================== POST HEADER ==================== -->
+
+                                <!-- Post header -->
                                 <div class="user-post-data pb-3">
-                                    <div class="d-flex justify-content-between">
-                                        <div class="me-3">
-                                            <img class="rounded-circle  avatar-60" src="../assets/images/user/1.jpg"
-                                                 alt="" loading="lazy">
+                                    <div class="d-flex align-items-start">
+
+                                        <!-- Author image -->
+                                        <div class="post-author-avatar-wrapper me-3">
+                                            <a th:href="@{/profile/{identity}(identity=${post.authorIdentity})}">
+
+                                                <img th:src="${post.getAuthorProfileImage()}"
+                                                     src="/assets/images/user/1.jpg"
+                                                     alt="Profile"
+                                                     class="rounded-circle post-author-avatar"
+                                                     loading="lazy">
+
+                                            </a>
                                         </div>
-                                        <div class="w-100">
-                                            <div class="d-flex justify-content-between flex-wrap">
-                                                <div class="">
-                                                    <h5 class="mb-0 d-inline-block"><a href="#" class="">Bni Cyst</a>
+
+                                        <!-- Author information -->
+                                        <div class="flex-grow-1 post-header-content">
+
+                                            <div class="d-flex justify-content-between align-items-start">
+
+                                                <div class="post-author-information">
+
+                                                    <h5 class="mb-0">
+
+                                                        <a th:href="@{/profile/{identity}(identity=${post.authorIdentity})}"
+                                                           class="post-author-name"
+                                                           th:text="${post.authorNames}">
+                                                            Author
+                                                        </a>
+
                                                     </h5>
-                                                    <p class="mb-0">3 hour ago</p>
+
+                                                    <p class="mb-0 text-muted"
+                                                       th:text="${post.postedAgo}">
+                                                        1 day ago
+                                                    </p>
+
                                                 </div>
-                                                <div class="card-post-toolbar">
-                                                    <div class="dropdown">
-                                                   <span class="dropdown-toggle material-symbols-outlined"
-                                                         data-bs-toggle="dropdown" aria-haspopup="true"
-                                                         aria-expanded="false" role="button">
-                                                   more_horiz
-                                                   </span>
-                                                        <div class="dropdown-menu m-0 p-0">
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            edit
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Edit Post</h6>
-                                                                        <p class="mb-0">Update your post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            delete
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Delete</h6>
-                                                                        <p class="mb-0">Remove this Post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="user-post">
-                                    <a href="#">
-                                        <h4>This is a post</h4>
-                                    </a>
-                                </div>
-                                <div class="comment-area mt-3">
-                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
 
-                                        <div class="like-block position-relative d-flex align-items-center">
 
-                                            <div class="d-flex align-items-center">
-                                                <div class="like-data">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-
-            <span class="material-symbols-outlined text-primary">thumb_up</span></span>
-
-                                                        <div class="dropdown-menu py-2">
-
-                                                            <a class="ms-2 me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Like">
-                                                                👍
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Dislike">
-                                                                👎
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Haha">
-                                                                😂
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Angry">
-                                                                😡
-                                                            </a>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="total-like-block ms-2 me-3">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-            140 Likes
-         </span>
-
-                                                        <div class="dropdown-menu">
-                                                            <a class="dropdown-item" href="#">Max Emum</a>
-                                                            <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                            <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                            <a class="dropdown-item" href="#">Tara Misu</a>
-                                                            <a class="dropdown-item" href="#">Midge Itz</a>
-                                                            <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                            <a class="dropdown-item" href="#">Other</a>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="total-comment-block">
-                                                <div class="dropdown">
-                                                <span class="dropdown-toggle" data-bs-toggle="dropdown"
-                                                      aria-haspopup="true" aria-expanded="false" role="button">
-                                                20 Comment
-                                                </span>
-                                                    <div class="dropdown-menu">
-                                                        <a class="dropdown-item" href="#">Max Emum</a>
-                                                        <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                        <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                        <a class="dropdown-item" href="#">Tara Misu</a>
-                                                        <a class="dropdown-item" href="#">Midge Itz</a>
-                                                        <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                        <a class="dropdown-item" href="#">Other</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <ul class="post-comments p-0 m-0">
-                                        <li class="mb-2">
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/02.jpg" loading="lazy" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Monty Carlo</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/03.jpg" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid" loading="lazy">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Paul Molive</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-
-                                    <form class="comment-text d-flex align-items-center mt-3"
-                                          action="javascript:void(0);">
-                                        <input type="text"
-                                               class="form-control rounded"
-                                               placeholder="Enter Your Comment">
-                                        <button type="submit"
-                                                class="border-0 bg-transparent ms-2 p-0">
-                                            <span class="material-symbols-outlined text-primary"
-                                                  style="font-size: 32px;">send</span>
-                                        </button>
-                                    </form>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="post-item">
-                                <div class="user-post-data py-3">
-                                    <div class="d-flex  justify-content-between">
-                                        <div class="me-3">
-                                            <img class="rounded-circle  avatar-60" src="../assets/images/user/1.jpg"
-                                                 alt="" loading="lazy">
-                                        </div>
-                                        <div class="w-100">
-                                            <div class="d-flex justify-content-between">
-                                                <div class="">
-                                                    <h5 class="mb-0 d-inline-block me-1"><a href="#" class="">Bni
-                                                        Cyst</a></h5>
-                                                    <p class="mb-0">5 hour ago</p>
-                                                </div>
-                                                <div class="card-post-toolbar">
-                                                    <div class="dropdown">
-                                                   <span class="dropdown-toggle material-symbols-outlined"
-                                                         data-bs-toggle="dropdown" aria-haspopup="true"
-                                                         aria-expanded="false" role="button">
-                                                   more_horiz
-                                                   </span>
-                                                        <div class="dropdown-menu m-0 p-0">
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            edit
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Edit Post</h6>
-                                                                        <p class="mb-0">Update your post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            delete
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Delete</h6>
-                                                                        <p class="mb-0">Remove this Post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="user-post">
-                                    <a href="#"><img src="../assets/images/page-img/p1.jpg"
-                                                     alt="post-image"
-                                                     class="img-fluid w-100"
-                                                     style="border-radius:16px;"
-                                                     loading="lazy"></a>
-                                </div>
-                                <div class="comment-area mt-3">
-                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
-                                        <div class="like-block position-relative d-flex align-items-center">
-
-                                            <div class="d-flex align-items-center">
-                                                <div class="like-data">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-
-            <span class="material-symbols-outlined text-primary">thumb_up</span></span>
-
-                                                        <div class="dropdown-menu py-2">
-
-                                                            <a class="ms-2 me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Like">
-                                                                👍
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Dislike">
-                                                                👎
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Haha">
-                                                                😂
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Angry">
-                                                                😡
-                                                            </a>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="total-like-block ms-2 me-3">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-            140 Likes
-         </span>
-
-                                                        <div class="dropdown-menu">
-                                                            <a class="dropdown-item" href="#">Max Emum</a>
-                                                            <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                            <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                            <a class="dropdown-item" href="#">Tara Misu</a>
-                                                            <a class="dropdown-item" href="#">Midge Itz</a>
-                                                            <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                            <a class="dropdown-item" href="#">Other</a>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="total-comment-block">
-                                                <div class="dropdown">
-                                                <span class="dropdown-toggle" data-bs-toggle="dropdown"
-                                                      aria-haspopup="true" aria-expanded="false" role="button">
-                                                20 Comment
-                                                </span>
-                                                    <div class="dropdown-menu">
-                                                        <a class="dropdown-item" href="#">Max Emum</a>
-                                                        <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                        <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                        <a class="dropdown-item" href="#">Tara Misu</a>
-                                                        <a class="dropdown-item" href="#">Midge Itz</a>
-                                                        <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                        <a class="dropdown-item" href="#">Other</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <hr>
-                                    <ul class="post-comments p-0 m-0">
-                                        <li class="mb-2">
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/02.jpg" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid" loading="lazy">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Monty Carlo</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/03.jpg" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid" loading="lazy">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Paul Molive</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                    <form class="comment-text d-flex align-items-center mt-3"
-                                          action="javascript:void(0);">
-                                        <input type="text"
-                                               class="form-control rounded"
-                                               placeholder="Enter Your Comment">
-                                        <button type="submit"
-                                                class="border-0 bg-transparent ms-2 p-0">
-                                            <span class="material-symbols-outlined text-primary"
-                                                  style="font-size: 32px;">send</span>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="post-item">
-
-                                <div class="user-post-data pb-3">
-                                    <div class="d-flex justify-content-between">
-
-                                        <div class="me-3">
-                                            <img class="rounded-circle avatar-60"
-                                                 src="../assets/images/user/1.jpg"
-                                                 alt=""
-                                                 loading="lazy">
-                                        </div>
-
-                                        <div class="w-100">
-                                            <div class="d-flex justify-content-between flex-wrap">
-
-                                                <div>
-                                                    <h5 class="mb-0 d-inline-block"><a href="#">Bni Cyst</a></h5>
-                                                    <p class="mb-0">3 hours ago</p>
-                                                </div>
-
-                                                <div class="card-post-toolbar">
-                                                    <div class="dropdown">
-                                                   <span class="dropdown-toggle material-symbols-outlined"
-                                                         data-bs-toggle="dropdown" aria-haspopup="true"
-                                                         aria-expanded="false" role="button">
-                                                   more_horiz
-                                                   </span>
-                                                        <div class="dropdown-menu m-0 p-0">
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            edit
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Edit Post</h6>
-                                                                        <p class="mb-0">Update your post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            delete
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Delete</h6>
-                                                                        <p class="mb-0">Remove this Post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
+                                <!-- ==================== POST CONTENT ==================== -->
 
                                 <div class="user-post">
 
-                                    <p class="fs-5 mb-3">
-                                        Just finished implementing image uploads in my social network project.
-                                        Users can now create posts with text and photos, similar to Facebook and
-                                        LinkedIn.
+                                    <!-- Text content:
+                                         supports text-only, text + image and text + video posts -->
+                                    <p class="fs-5 mb-3"
+                                       th:if="${post.hasText and post.content != null and !#strings.isEmpty(post.content)}"
+                                       th:text="${post.content}">
+                                        Post content
                                     </p>
 
-                                    <img src="../assets/images/page-img/p1.jpg"
-                                         alt="post-image"
-                                         class="img-fluid w-100"
-                                         style="border-radius:16px;"
-                                         loading="lazy">
+
+                                    <!-- Image content:
+                                         supports image-only and text + image posts -->
+                                    <div th:if="${post.hasImage and post.image != null and !#strings.isEmpty(post.image)}">
+
+                                        <img th:src="${post.image}"
+                                             src="../assets/images/page-img/p1.jpg"
+                                             th:alt="'Image from post '"
+                                             class="img-fluid w-100"
+                                             style="border-radius: 16px;"
+                                             loading="lazy">
+
+                                    </div>
+
+
+                                    <!-- YouTube video:
+                                         supports video-only and text + video posts -->
+                                    <div class="ratio ratio-16x9"
+                                         th:if="${post.hasVideo and post.youtubeUrl != null and !#strings.isEmpty(post.youtubeUrl)}">
+
+                                        <iframe th:src="${#strings.replace(post.youtubeUrl,'https://www.youtube.com/watch?v=','https://www.youtube.com/embed/'  )}"
+                                                title="YouTube video"
+                                                allow="accelerometer;
+                                                                         autoplay;
+                                                                         clipboard-write;
+                                                                         encrypted-media;
+                                                                         gyroscope;
+                                                                         picture-in-picture;
+                                                                         web-share"
+                                                referrerpolicy="strict-origin-when-cross-origin"
+                                                allowfullscreen>
+                                        </iframe>
+
+                                    </div>
+
+
+                                    <!-- Poll post -->
+                                    <div th:if="${post.poll}">
+
+                                        <h4 class="mb-3"
+                                            th:text="${post.pollQuestion}">
+                                            Poll question
+                                        </h4>
+
+                                        <form th:action="@{/polls/vote}"
+                                              method="post">
+
+                                            <!-- The post identifies the poll -->
+                                            <input type="hidden"
+                                                   name="postIdentity"
+                                                   th:value="${post.postIdentity}">
+
+                                            <div th:if="${post.pollOptions != null and !#lists.isEmpty(post.pollOptions)}">
+
+                                                <div class="poll-option mb-2"
+                                                     th:each="option : ${post.pollOptions}">
+
+                                                    <button type="submit"
+                                                            name="optionIdentity"
+                                                            th:value="${option.optionIdentity}"
+                                                            class="btn btn-outline-primary
+                                                                                 w-100
+                                                                                 d-flex
+                                                                                 justify-content-between
+                                                                                 align-items-center
+                                                                                 text-start">
+                                                        <span th:text="${option.optionText}">Poll option</span>
+                                                        <span class="badge bg-primary rounded-pill"
+                                                              th:text="${option.voteCount}">0</span>
+                                                    </button>
+
+                                                </div>
+
+                                            </div>
+
+                                            <p class="text-muted mb-0"
+                                               th:if="${post.pollOptions == null or #lists.isEmpty(post.pollOptions)}">
+                                                This poll has no available options.
+                                            </p>
+
+                                        </form>
+                                    </div>
 
                                 </div>
 
+
+                                <!-- ==================== REACTIONS ==================== -->
+
                                 <div class="comment-area mt-3">
 
-                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                                    <div class="d-flex   justify-content-between align-items-center flex-wrap">
 
-                                        <div class="like-block position-relative d-flex align-items-center">
+                                        <div class="like-block   position-relative   d-flex align-items-center">
 
-                                            <div class="d-flex align-items-center">
-                                                <div class="like-data">
-                                                    <div class="dropdown">
+                                            <!-- Reaction selector and total count -->
+                                            <div class="dropdown flex-shrink-0">
+                                                <span class="dropdown-toggle d-inline-flex align-items-center gap-1"
+                                                      data-bs-toggle="dropdown"
+                                                      aria-haspopup="true"
+                                                      aria-expanded="false"
+                                                      role="button">
 
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
+                                                                                    <span class="material-symbols-outlined text-primary">
+                                                                                        thumb_up
+                                                                                    </span>
 
-            <span class="material-symbols-outlined text-primary">thumb_up</span></span>
+                                                                                    <span th:text="${post.likeCount
+                                                                                            + post.dislikeCount
+                                                                                            + post.hahaCount
+                                                                                            + post.angryCount}">
+                                                                                        0
+                                                                                    </span>
 
-                                                        <div class="dropdown-menu py-2">
+                                                                                </span>
 
-                                                            <a class="ms-2 me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Like">
-                                                                👍
-                                                            </a>
+                                                <!-- Reaction buttons -->
+                                                <div class="dropdown-menu py-2">
 
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Dislike">
-                                                                👎
-                                                            </a>
+                                                    <form method="post" class="d-flex px-2">
 
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Haha">
-                                                                😂
-                                                            </a>
+                                                        <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="postAuthorIdentity" th:value="${post.authorIdentity}"/>
+                                                        <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
 
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Angry">
-                                                                😡
-                                                            </a>
+                                                        <button type="submit"
+                                                                th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/like(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
+                                                                class="btn border-0 fs-4" title="Like">👍</button>
 
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                                        <button type="submit"
+                                                                th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/dislike(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
+                                                                class="btn border-0 fs-4" title="Dislike">👎</button>
 
-                                                <div class="total-like-block ms-2 me-3">
-                                                    <div class="dropdown">
+                                                        <button type="submit"
+                                                                th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/haha(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
+                                                                class="btn border-0 fs-4" title="Haha">😂</button>
 
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-            140 Likes
-         </span>
+                                                        <button type="submit"
+                                                                th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/angry(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
+                                                                class="btn border-0 fs-4" title="Angry">😡</button>
 
-                                                        <div class="dropdown-menu">
-                                                            <a class="dropdown-item" href="#">Max Emum</a>
-                                                            <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                            <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                            <a class="dropdown-item" href="#">Tara Misu</a>
-                                                            <a class="dropdown-item" href="#">Midge Itz</a>
-                                                            <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                            <a class="dropdown-item" href="#">Other</a>
-                                                        </div>
+                                                    </form>
 
-                                                    </div>
                                                 </div>
                                             </div>
 
-                                            <div class="total-comment-block">
-                                                <div class="dropdown">
-                                                <span class="dropdown-toggle" data-bs-toggle="dropdown"
-                                                      aria-haspopup="true" aria-expanded="false" role="button">
-                                                20 Comment
-                                                </span>
-                                                    <div class="dropdown-menu">
-                                                        <a class="dropdown-item" href="#">Max Emum</a>
-                                                        <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                        <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                        <a class="dropdown-item" href="#">Tara Misu</a>
-                                                        <a class="dropdown-item" href="#">Midge Itz</a>
-                                                        <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                        <a class="dropdown-item" href="#">Other</a>
-                                                    </div>
-                                                </div>
+                                            <!-- Reaction count by type -->
+                                            <div class="d-flex align-items-center gap-2 flex-nowrap reaction-counts">
+
+                                                <span class="d-inline-flex align-items-center gap-1" title="Likes">👍<span th:text="${post.likeCount}">0</span></span>
+
+                                                <span class="d-inline-flex align-items-center gap-1" title="Dislikes">👎<span th:text="${post.dislikeCount}">0</span></span>
+
+                                                <span class="d-inline-flex align-items-center gap-1" title="Haha">😂<span th:text="${post.hahaCount}">0</span></span>
+
+                                                <span class="d-inline-flex align-items-center gap-1" title="Angry">😡<span th:text="${post.angryCount}">0</span></span>
+
                                             </div>
 
                                         </div>
 
                                     </div>
 
-                                    <hr>
 
-                                    <ul class="post-comments p-0 m-0">
+                                    <!-- Dynamic comment count -->
+                                    <div class="total-comment-block">
+                                        <span th:text="${post.comments == null ? '0 comments' : #lists.size(post.comments) + (#lists.size(post.comments) == 1 ? ' comment' : ' comments')}">0 comments</span>
 
-                                        <li class="mb-2">
-                                            <div class="d-flex flex-wrap">
+                                    </div>
 
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/02.jpg"
-                                                         alt="userimg"
+                                </div>
+
+                                <hr>
+
+
+                                <!-- ==================== COMMENTS ==================== -->
+
+                                <ul class="post-comments p-0 m-0"
+                                    th:if="${post.comments != null and !#lists.isEmpty(post.comments)}">
+
+                                    <li class="mb-3" th:each="comment : ${post.comments}">
+
+                                        <div class="d-flex flex-wrap">
+
+                                            <!-- Comment author image -->
+                                            <div class="user-img">
+
+                                                <a th:href="@{/profile/{identity}(identity=${comment.authorIdentity})}">
+
+                                                    <img th:src="${comment.authorProfileImage}"
+                                                         src="../assets/images/user/02.jpg"
+                                                         alt="Comment author"
                                                          class="avatar-35 rounded-circle img-fluid"
                                                          loading="lazy">
-                                                </div>
 
-                                                <div class="comment-data-block ms-3">
+                                                </a>
 
-                                                    <h6>Monty Carlo</h6>
-
-                                                    <p class="mb-0">
-                                                        Looks great!
-                                                    </p>
-
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span>5 min</span>
-                                                    </div>
-                                                </div>
                                             </div>
-                                        </li>
 
-                                        <li>
-                                            <div class="d-flex flex-wrap">
+                                            <div class="comment-data-block ms-3">
 
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/03.jpg"
-                                                         alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid"
-                                                         loading="lazy">
+                                                <!-- Author name -->
+                                                <h6 class="mb-1">
+
+                                                    <a th:href="@{/profile/{identity}(identity=${comment.authorIdentity} )}"
+                                                       th:text="${comment.authorNames}">
+                                                        Comment author
+                                                    </a>
+
+                                                </h6>
+
+                                                <!-- Comment text -->
+                                                <p class="mb-1"
+                                                   th:text="${comment.content}">
+                                                    Comment content
+                                                </p>
+
+                                                <!-- Comment reactions -->
+                                                <div class="d-flex flex-wrap align-items-center gap-3 comment-activity">
+
+                                                    <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/like(profileIdentity=${profileIdentity}, commentIdentity=${comment.commentIdentity})}"
+                                                          method="post" class="d-inline">
+                                                        <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
+                                                        <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
+                                                        <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
+
+                                                        <button type="submit" name="reaction" value="LIKE" class="btn btn-link p-0 text-decoration-none">
+                                                            Like <span th:text="${comment.likeCount}">0</span>
+                                                        </button>
+                                                    </form>
+
+                                                    <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/dislike(profileIdentity=${profileIdentity}, commentIdentity=${comment.commentIdentity})}"
+                                                          method="post" class="d-inline">
+                                                        <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
+                                                        <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
+                                                        <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
+
+                                                        <button type="submit" name="reaction" value="DISLIKE" class="btn btn-link p-0 text-decoration-none">
+                                                            Dislike <span th:text="${comment.dislikeCount}">0</span>
+                                                        </button>
+                                                    </form>
+
+                                                    <span class="text-muted"
+                                                          th:text="${comment.postedAgo}">5 min</span>
+
                                                 </div>
 
-                                                <div class="comment-data-block ms-3">
-
-                                                    <h6>Paul Molive</h6>
-
-                                                    <p class="mb-0">
-                                                        Amazing work on the social network project.
-                                                    </p>
-
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span>12 min</span>
-                                                    </div>
-                                                </div>
                                             </div>
-                                        </li>
+                                        </div>
 
-                                    </ul>
+                                    </li>
+                                </ul>
 
-                                    <form class="comment-text d-flex align-items-center mt-3"
-                                          action="javascript:void(0);">
-                                        <input type="text"
-                                               class="form-control rounded"
-                                               placeholder="Enter Your Comment">
-                                        <button type="submit"
-                                                class="border-0 bg-transparent ms-2 p-0">
-                                            <span class="material-symbols-outlined text-primary"
-                                                  style="font-size: 32px;">send</span>
-                                        </button>
-                                    </form>
 
-                                </div>
+                                <!-- Empty comments message -->
+                                <p class="text-muted"
+                                   th:if="${post.comments == null or #lists.isEmpty(post.comments)}">
+                                    No comments yet.
+                                </p>
+
+
+                                <!-- ==================== ADD COMMENT ==================== -->
+
+                                <form class="comment-text d-flex align-items-center mt-3"
+                                      th:action="@{/profile/{profileIdentity}/post/{postIdentity}/comment(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
+                                      method="post">
+
+                                    <input type="hidden" name="redirectTo" value="feed"/>
+                                    <input type="hidden" name="postAuthorIdentity" th:value="${post.authorIdentity}"/>
+                                    <input type="hidden" name="commentAuthorNames" th:value="${profileNames}"/>
+
+                                    <input type="text"
+                                           name="content"
+                                           class="form-control rounded"
+                                           placeholder="Enter your comment"
+                                           required
+                                           maxlength="1000">
+
+                                    <button type="submit"
+                                            class="border-0 bg-transparent ms-2 p-0"
+                                            aria-label="Send comment">
+                                        <span class="material-symbols-outlined text-primary" style="font-size: 32px;">send</span>
+                                    </button>
+                                </form>
 
                             </div>
-                        </div>
-                    </div>
 
-                    <div class="col-sm-12">
-                        <div class="card card-block card-stretch card-height">
-                            <div class="card-body">
-                                <div class="user-post-data">
-                                    <div class="d-flex justify-content-between">
-                                        <div class="me-3">
-                                            <img class="rounded-circle img-fluid" src="../assets/images/user/02.jpg"
-                                                 alt="" loading="lazy">
-                                        </div>
-                                        <div class="w-100">
-                                            <div class="d-flex justify-content-between">
-                                                <div class="">
-                                                    <h5 class="mb-0 d-inline-block">Paige Turner</h5>
-                                                    <p class="mb-0 text-primary">1 day ago</p>
-                                                </div>
-
-                                                <div class="card-post-toolbar">
-                                                    <div class="dropdown">
-                                                   <span class="dropdown-toggle material-symbols-outlined"
-                                                         data-bs-toggle="dropdown" aria-haspopup="true"
-                                                         aria-expanded="false" role="button">
-                                                   more_horiz
-                                                   </span>
-                                                        <div class="dropdown-menu m-0 p-0">
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            edit
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Edit Post</h6>
-                                                                        <p class="mb-0">Update your post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            delete
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Delete</h6>
-                                                                        <p class="mb-0">Remove this Post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-3">
-                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi nulla dolor,
-                                        ornare at commodo non, feugiat non nisi. Phasellus faucibus mollis pharetra.
-                                        Proin blandit ac massa sed rhoncus</p>
-                                </div>
-                                <div class="user-post">
-                                    <div class="ratio ratio-16x9">
-                                        <iframe src="https://www.youtube.com/embed/j_GsIanLxZk?rel=0"
-                                                allowfullscreen></iframe>
-                                    </div>
-                                </div>
-                                <div class="comment-area mt-3">
-                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
-                                        <div class="like-block position-relative d-flex align-items-center">
-                                            <div class="d-flex align-items-center">
-                                                <div class="like-data">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-
-            <span class="material-symbols-outlined text-primary">thumb_up</span></span>
-
-                                                        <div class="dropdown-menu py-2">
-
-                                                            <a class="ms-2 me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Like">
-                                                                👍
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Dislike">
-                                                                👎
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Haha">
-                                                                😂
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Angry">
-                                                                😡
-                                                            </a>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="total-like-block ms-2 me-3">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-            140 Likes
-         </span>
-
-                                                        <div class="dropdown-menu">
-                                                            <a class="dropdown-item" href="#">Max Emum</a>
-                                                            <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                            <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                            <a class="dropdown-item" href="#">Tara Misu</a>
-                                                            <a class="dropdown-item" href="#">Midge Itz</a>
-                                                            <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                            <a class="dropdown-item" href="#">Other</a>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="total-comment-block">
-                                                <div class="dropdown">
-                                 <span class="dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true"
-                                       aria-expanded="false" role="button">
-                                 20 Comment
-                                 </span>
-                                                    <div class="dropdown-menu">
-                                                        <a class="dropdown-item" href="#">Max Emum</a>
-                                                        <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                        <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                        <a class="dropdown-item" href="#">Tara Misu</a>
-                                                        <a class="dropdown-item" href="#">Midge Itz</a>
-                                                        <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                        <a class="dropdown-item" href="#">Other</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <ul class="post-comments list-inline p-0 m-0">
-                                        <li class="mb-2">
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/02.jpg" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid" loading="lazy">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Monty Carlo</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="javascript:void(0);">like</a>
-                                                        <a href="javascript:void(0);">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/03.jpg" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid" loading="lazy">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Paul Molive</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="javascript:void(0);">like</a>
-                                                        <a href="javascript:void(0);">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                    <form class="comment-text d-flex align-items-center mt-3"
-                                          action="javascript:void(0);">
-                                        <input type="text"
-                                               class="form-control rounded"
-                                               placeholder="Enter Your Comment">
-                                        <button type="submit"
-                                                class="border-0 bg-transparent ms-2 p-0">
-                                            <span class="material-symbols-outlined text-primary"
-                                                  style="font-size: 32px;">send</span>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="post-item">
-                                <div class="user-post-data pb-3">
-                                    <div class="d-flex justify-content-between">
-                                        <div class="me-3">
-                                            <img class="rounded-circle  avatar-60" src="../assets/images/user/1.jpg"
-                                                 alt="" loading="lazy">
-                                        </div>
-                                        <div class="w-100">
-                                            <div class="d-flex justify-content-between flex-wrap">
-                                                <div class="">
-                                                    <h5 class="mb-0 d-inline-block"><a href="#" class="">Bni Cyst</a>
-                                                    </h5>
-                                                    <p class="mb-0">3 hour ago</p>
-                                                </div>
-                                                <div class="card-post-toolbar">
-                                                    <div class="dropdown">
-                                                   <span class="dropdown-toggle material-symbols-outlined"
-                                                         data-bs-toggle="dropdown" aria-haspopup="true"
-                                                         aria-expanded="false" role="button">
-                                                   more_horiz
-                                                   </span>
-                                                        <div class="dropdown-menu m-0 p-0">
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            edit
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Edit Post</h6>
-                                                                        <p class="mb-0">Update your post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                            <a class="dropdown-item p-3" href="#">
-                                                                <div class="d-flex align-items-top">
-                                                            <span class="material-symbols-outlined">
-                                                            delete
-                                                            </span>
-                                                                    <div class="data ms-2">
-                                                                        <h6>Delete</h6>
-                                                                        <p class="mb-0">Remove this Post</p>
-                                                                    </div>
-                                                                </div>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="user-post">
-
-                                    <h4 class="mb-3">Which is the best programming language?</h4>
-
-                                    <form action="/polls/vote" method="post">
-
-                                        <input type="hidden" name="pollId" value="1">
-
-                                        <div class="poll-option mb-2">
-                                            <button type="submit" name="optionId" value="1"
-                                                    class="btn btn-outline-primary w-100 text-start">
-                                                Java
-                                            </button>
-                                        </div>
-
-                                        <div class="poll-option mb-2">
-                                            <button type="submit" name="optionId" value="2"
-                                                    class="btn btn-outline-primary w-100 text-start">
-                                                C#
-                                            </button>
-                                        </div>
-
-                                        <div class="poll-option mb-2">
-                                            <button type="submit" name="optionId" value="3"
-                                                    class="btn btn-outline-primary w-100 text-start">
-                                                Python
-                                            </button>
-                                        </div>
-
-                                        <div class="poll-option mb-2">
-                                            <button type="submit" name="optionId" value="4"
-                                                    class="btn btn-outline-primary w-100 text-start">
-                                                JavaScript
-                                            </button>
-                                        </div>
-
-                                        <div class="poll-option mb-2">
-                                            <button type="submit" name="optionId" value="5"
-                                                    class="btn btn-outline-primary w-100 text-start">
-                                                Go
-                                            </button>
-                                        </div>
-
-                                        <div class="poll-option mb-2">
-                                            <button type="submit" name="optionId" value="6"
-                                                    class="btn btn-outline-primary w-100 text-start">
-                                                Other
-                                            </button>
-                                        </div>
-
-                                    </form>
-
-                                </div>
-
-                                <div class="comment-area mt-3">
-                                    <div class="d-flex justify-content-between align-items-center flex-wrap">
-
-                                        <div class="like-block position-relative d-flex align-items-center">
-
-                                            <div class="d-flex align-items-center">
-                                                <div class="like-data">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-
-            <span class="material-symbols-outlined text-primary">thumb_up</span></span>
-
-                                                        <div class="dropdown-menu py-2">
-
-                                                            <a class="ms-2 me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Like">
-                                                                👍
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Dislike">
-                                                                👎
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Haha">
-                                                                😂
-                                                            </a>
-
-                                                            <a class="me-2 fs-4"
-                                                               href="#"
-                                                               data-bs-toggle="tooltip"
-                                                               data-bs-placement="top"
-                                                               title="Angry">
-                                                                😡
-                                                            </a>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="total-like-block ms-2 me-3">
-                                                    <div class="dropdown">
-
-         <span class="dropdown-toggle"
-               data-bs-toggle="dropdown"
-               aria-haspopup="true"
-               aria-expanded="false"
-               role="button">
-            140 Likes
-         </span>
-
-                                                        <div class="dropdown-menu">
-                                                            <a class="dropdown-item" href="#">Max Emum</a>
-                                                            <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                            <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                            <a class="dropdown-item" href="#">Tara Misu</a>
-                                                            <a class="dropdown-item" href="#">Midge Itz</a>
-                                                            <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                            <a class="dropdown-item" href="#">Other</a>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="total-comment-block">
-                                                <div class="dropdown">
-                                                <span class="dropdown-toggle" data-bs-toggle="dropdown"
-                                                      aria-haspopup="true" aria-expanded="false" role="button">
-                                                20 Comment
-                                                </span>
-                                                    <div class="dropdown-menu">
-                                                        <a class="dropdown-item" href="#">Max Emum</a>
-                                                        <a class="dropdown-item" href="#">Bill Yerds</a>
-                                                        <a class="dropdown-item" href="#">Hap E. Birthday</a>
-                                                        <a class="dropdown-item" href="#">Tara Misu</a>
-                                                        <a class="dropdown-item" href="#">Midge Itz</a>
-                                                        <a class="dropdown-item" href="#">Sal Vidge</a>
-                                                        <a class="dropdown-item" href="#">Other</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <ul class="post-comments p-0 m-0">
-                                        <li class="mb-2">
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/02.jpg" loading="lazy" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Monty Carlo</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="d-flex flex-wrap">
-                                                <div class="user-img">
-                                                    <img src="../assets/images/user/03.jpg" alt="userimg"
-                                                         class="avatar-35 rounded-circle img-fluid" loading="lazy">
-                                                </div>
-                                                <div class="comment-data-block ms-3">
-                                                    <h6>Paul Molive</h6>
-                                                    <p class="mb-0">Lorem ipsum dolor sit amet</p>
-                                                    <div class="d-flex flex-wrap align-items-center comment-activity">
-                                                        <a href="#">like</a>
-                                                        <a href="#">dislike</a>
-                                                        <span> 5 min </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-
-                                    <form class="comment-text d-flex align-items-center mt-3"
-                                          action="javascript:void(0);">
-                                        <input type="text"
-                                               class="form-control rounded"
-                                               placeholder="Enter Your Comment">
-                                        <button type="submit"
-                                                class="border-0 bg-transparent ms-2 p-0">
-                                            <span class="material-symbols-outlined text-primary"
-                                                  style="font-size: 32px;">send</span>
-                                        </button>
-                                    </form>
-
-                                </div>
-                            </div>
                         </div>
                     </div>
 
