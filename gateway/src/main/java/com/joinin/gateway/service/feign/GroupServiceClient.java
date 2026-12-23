@@ -14,4 +14,10 @@ public interface GroupServiceClient {
 
     @GetMapping("/profile/{identity}/suggested-groups")
     List<GroupRpGroupService> retrieveSuggestedGroups(@PathVariable("identity") String identity);
+
+    @GetMapping("/group/{identity}/members-count")
+    int retrieveGroupMembersCount(@PathVariable("identity") String identity);
+
+    @GetMapping("/group/{identity}")
+    GroupRpGroupService retrieveGroup(@PathVariable("identity") String identity);
 }

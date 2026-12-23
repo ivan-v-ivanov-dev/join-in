@@ -20,4 +20,7 @@ public interface PostServiceClient {
 
     @GetMapping("/profile/{identity}/feed")
     List<PostRpPostService> retrieveProfileFeedPosts(@PathVariable String identity);
+
+    @GetMapping("/group/identity/posts-count")
+    int retrieveGroupPostsCount(@PathVariable("identity") String identity);
 }

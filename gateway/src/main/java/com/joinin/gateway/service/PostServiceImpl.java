@@ -81,4 +81,11 @@ public class PostServiceImpl implements PostService {
         kafkaTemplate.send(postACommentTopic, commentMessage);
         log.info("Post a new comment message sent to Post service. Profile identity: " + profileIdentity);
     }
+
+    @Override
+    public int retrieveGroupPostsCount(String groupIdentity) {
+        int postsCount = postServiceClient.retrieveGroupPostsCount(groupIdentity);
+        log.info("Retrieve group posts count. Group identity: " + groupIdentity);
+        return postsCount;
+    }
 }

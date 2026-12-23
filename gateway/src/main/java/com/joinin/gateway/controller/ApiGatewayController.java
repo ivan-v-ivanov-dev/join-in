@@ -260,6 +260,21 @@ public class ApiGatewayController {
                 postIdentity, reactionAuthorFirstName, reactionAuthorLastName);
     }
 
+    @GetMapping("/group/{groupIdentity}/posts-count")
+    public int retrieveGroupPostsCount(@PathVariable("groupIdentity") String groupIdentity) {
+        return postService.retrieveGroupPostsCount(groupIdentity);
+    }
+
+    @GetMapping("/group/{groupIdentity}")
+    public GroupRpGatewayService retrieveGroup(@PathVariable("groupIdentity") String groupIdentity) {
+        return groupService.retrieveGroup(groupIdentity);
+    }
+
+    @GetMapping("/group/{groupIdentity}/members-count")
+    public int retrieveGroupMembersCount(@PathVariable("groupIdentity") String groupIdentity) {
+        return groupService.retrieveGroupMembersCount(groupIdentity);
+    }
+
     @GetMapping("/health")
     public String health() {
         return "API Gateway service is HEALTHY.";
