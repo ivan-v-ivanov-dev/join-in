@@ -38,4 +38,11 @@ public interface GroupRepository extends JpaRepository<Group, Integer> {
             WHERE groupMember.group.identity = :groupIdentity
             """)
     int retrieveGroupMembersCount(@Param("groupIdentity") String groupIdentity);
+
+    @Query("""
+            SELECT groupEntity
+            FROM Group groupEntity
+            WHERE groupEntity.identity = :groupIdentity
+            """)
+    Group findGroupByIdentity(@Param("groupIdentity") String groupIdentity);
 }

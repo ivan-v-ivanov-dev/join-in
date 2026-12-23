@@ -29,4 +29,10 @@ public class GroupController {
     public int retrieveGroupMembersCount(@PathVariable("identity") String identity) {
         return groupService.retrieveGroupMembersCount(identity);
     }
+
+    @GetMapping("/group/{identity}")
+    public GroupRpGroupService retrieveGroup(@PathVariable("identity") String identity) {
+        return groupService.retrieveGroup(identity);
+    }
+
 }

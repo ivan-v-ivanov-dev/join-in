@@ -11,10 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Slf4j
 @Service
@@ -43,6 +40,20 @@ public class GroupServiceImpl implements GroupService {
         return retrieveGroupsWithImages(suggestedGroups);
     }
 
+    @Override
+    public int retrieveGroupMembersCount(String identity) {
+        int groupMembersCount = groupRepository.retrieveGroupMembersCount(identity);
+        log.info("Retrieve group members count. Group identity: " + identity);
+        return groupMembersCount;
+    }
+
+    @Override
+    public GroupRpGroupService retrieveGroup(String identity) {
+        Group group = groupRepository.findGroupByIdentity(identity);
+        log.info("Retrieve a group. Identity: " + identity);
+        return retrieveGroupsWithImages(List.of(group)).getFirst();
+    }
+
     private List<GroupRpGroupService> retrieveGroupsWithImages(List<Group> groups) {
         if (groups == null || groups.isEmpty()) {
             return new ArrayList<>();
@@ -64,13 +75,6 @@ public class GroupServiceImpl implements GroupService {
                 .map(group ->
                         groupsMapper.fromGrouptoGroupRpGroupService(group, imagesByGroupIdentity.get(group.getIdentity())))
                 .toList();
-    }
-
-    @Override
-    public int retrieveGroupMembersCount(String identity) {
-        int groupMembersCount = groupRepository.retrieveGroupMembersCount(identity);
-        log.info("Retrieve group members count. Group identity: " + identity);
-        return groupMembersCount;
     }
 
     private List<String> retrieveGroupsIdentities(List<Group> groups) {
