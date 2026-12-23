@@ -88,4 +88,13 @@ public class PostServiceImpl implements PostService {
         log.info("Retrieve group posts count. Group identity: " + groupIdentity);
         return postsCount;
     }
+
+    @Override
+    public List<PostRpGatewayService> retrieveGroupsPostsByGroupIdentity(String identity) {
+        List<PostRpPostService> posts = postServiceClient.retrieveGroupsPostsByGroupIdentity(identity);
+        log.info("Retrieve group posts: " + identity);
+        return posts.stream()
+                .map(postMapper::fromPostRpPostServicetoPostRpGatewayService)
+                .toList();
+    }
 }

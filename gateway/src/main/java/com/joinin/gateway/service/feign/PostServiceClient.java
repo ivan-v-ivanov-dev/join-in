@@ -23,4 +23,7 @@ public interface PostServiceClient {
 
     @GetMapping("/group/{identity}/posts-count")
     int retrieveGroupPostsCount(@PathVariable("identity") String identity);
+
+    @GetMapping("/group/{identity}/posts")
+    List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(@PathVariable String identity);
 }
