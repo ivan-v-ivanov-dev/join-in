@@ -49,4 +49,9 @@ public class PostController {
     public List<PostRpPostService> retrieveProfileFeedPosts(@PathVariable String identity) {
         return postService.retrieveProfileFeedPosts(identity);
     }
+
+    @GetMapping("/group/identity/posts-count")
+    public int retrieveGroupPostsCount(@PathVariable("identity") String identity) {
+        return postService.retrieveGroupPostsCount(identity);
+    }
 }

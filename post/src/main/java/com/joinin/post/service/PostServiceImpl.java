@@ -195,4 +195,11 @@ public class PostServiceImpl implements PostService {
             log.info("Send post a comment notification");
         }
     }
+
+    @Override
+    public int retrieveGroupPostsCount(String identity) {
+        int groupPostsCount = postByGroupRepository.countAllPostsByGroupIdentity(identity);
+        log.info("Retrieve group posts count. Group identity: " + identity);
+        return groupPostsCount;
+    }
 }
