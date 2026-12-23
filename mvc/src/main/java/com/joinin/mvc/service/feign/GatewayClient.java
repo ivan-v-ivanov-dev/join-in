@@ -165,4 +165,13 @@ public interface GatewayClient {
                          @RequestParam("postIdentity") String postIdentity,
                          @RequestParam("reactionAuthorFirstName") String reactionAuthorFirstName,
                          @RequestParam("reactionAuthorLastName") String reactionAuthorLastName);
+
+    @GetMapping("/group/{groupIdentity}/posts-count")
+    int retrieveGroupPostsCount(@PathVariable("groupIdentity") String groupIdentity);
+
+    @GetMapping("/group/{groupIdentity}/members-count")
+    int retrieveGroupMembersCount(@PathVariable("groupIdentity") String groupIdentity);
+
+    @GetMapping("/group/{groupIdentity}")
+    GroupRpGatewayService retrieveGroup(@PathVariable("groupIdentity") String groupIdentity);
 }

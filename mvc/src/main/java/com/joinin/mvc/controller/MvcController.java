@@ -283,6 +283,29 @@ public class MvcController {
                 "redirect:/profile/" + profileIdentity;
     }
 
+    @GetMapping("/profile/{identity}/group/{groupIdentity}")
+    public String retrieveSingleGroup(@PathVariable("identity") String identity,
+                                      @PathVariable("groupIdentity") String groupIdentity, Model model) {
+        try {
+            model.addAttribute("profileIdentity", identity);
+            model.addAttribute("profileNames", profileService.retrieveProfileNames(identity));
+            model.addAttribute("profileImage", mediaService.retrieveProfileImage(identity));
+            model.addAttribute("searchKeywords", searchService.retrieveProfileSearchKeywords(identity));
+            model.addAttribute("friendshipRequests", relationshipService.retrieveFriendshipRequests(identity));
+            model.addAttribute("notifications", notificationService.retrieveProfileNotifications(identity));
+            model.addAttribute("onlineStatus", messageService.retrieveProfileOnlineStatus(identity));
+            model.addAttribute("conversations", messageService.retrieveConversations(identity));
+            model.addAttribute("group", groupService.retrieveGroup(groupIdentity));
+            model.addAttribute("groupsPostsCount", postService.retrieveGroupPostsCount(groupIdentity));
+            model.addAttribute("groupsMembersCount", groupService.retrieveGroupMembersCount(groupIdentity));
+            return "single-group";
+        } catch (ResourceAccessException resourceAccessException) {
+            model.addAttribute("error", resourceAccessException.getMessage());
+            return "error";
+        }
+    }
+
+
     @GetMapping("/health")
     public String health() {
         return "edit-profile";

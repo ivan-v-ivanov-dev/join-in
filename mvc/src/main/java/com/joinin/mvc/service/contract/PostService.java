@@ -20,4 +20,6 @@ public interface PostService {
 
     void postAComment(String profileIdentity, String postIdentity, CommentRq commentRq,
                       String postAuthorIdentity, String commentAuthorFirstName, String commentAuthorLastName);
+
+    int retrieveGroupPostsCount(String groupIdentity);
 }

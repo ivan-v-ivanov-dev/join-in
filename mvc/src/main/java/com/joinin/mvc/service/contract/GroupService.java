@@ -9,4 +9,8 @@ public interface GroupService {
     List<Group> retrieveProfileJoinedGroups(String identity);
 
     List<Group> retrieveProfileSuggestedGroups(String identity);
+
+    Group retrieveGroup(String groupIdentity);
+
+    int retrieveGroupMembersCount(String groupIdentity);
 }

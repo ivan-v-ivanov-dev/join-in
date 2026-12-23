@@ -38,4 +38,18 @@ public class GroupServiceImpl implements GroupService {
                 .map(groupMapper::fromGroupRpGatewayServicetoGroup)
                 .toList();
     }
+
+    @Override
+    public Group retrieveGroup(String groupIdentity) {
+        GroupRpGatewayService groupRpGatewayServices = gatewayClient.retrieveGroup(groupIdentity);
+        log.info("Retrieve group from API gateway. Group identity: " + groupIdentity);
+        return groupMapper.fromGroupRpGatewayServicetoGroup(groupRpGatewayServices);
+    }
+
+    @Override
+    public int retrieveGroupMembersCount(String groupIdentity) {
+        int membersCount = gatewayClient.retrieveGroupMembersCount(groupIdentity);
+        log.info("Retrieve group members cou t. Group identity: " + groupIdentity);
+        return membersCount;
+    }
 }

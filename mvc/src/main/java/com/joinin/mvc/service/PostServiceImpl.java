@@ -66,4 +66,11 @@ public class PostServiceImpl implements PostService {
                 postAuthorIdentity, commentAuthorFirstName, commentAuthorLastName);
         log.info("Send a post comment to Gateway Service. Profile identity: " + profileIdentity);
     }
+
+    @Override
+    public int retrieveGroupPostsCount(String groupIdentity) {
+        int postsCount = gatewayClient.retrieveGroupPostsCount(groupIdentity);
+        log.info("Retrieve groups posts count. Group identity: " + groupIdentity);
+        return postsCount;
+    }
 }
