@@ -66,6 +66,13 @@ public class GroupServiceImpl implements GroupService {
                 .toList();
     }
 
+    @Override
+    public int retrieveGroupMembersCount(String identity) {
+        int groupMembersCount = groupRepository.retrieveGroupMembersCount(identity);
+        log.info("Retrieve group members count. Group identity: " + identity);
+        return groupMembersCount;
+    }
+
     private List<String> retrieveGroupsIdentities(List<Group> groups) {
         return groups.stream().map(Group::getIdentity).toList();
     }

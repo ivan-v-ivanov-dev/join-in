@@ -24,4 +24,9 @@ public class GroupController {
     public List<GroupRpGroupService> retrieveSuggestedGroups(@PathVariable("identity") String identity) {
         return groupService.retrieveProfileSuggestedGroups(identity);
     }
+
+    @GetMapping("/group/{identity}/members-count")
+    public int retrieveGroupMembersCount(@PathVariable("identity") String identity) {
+        return groupService.retrieveGroupMembersCount(identity);
+    }
 }

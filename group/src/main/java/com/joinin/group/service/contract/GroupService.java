@@ -8,4 +8,6 @@ public interface GroupService {
     List<GroupRpGroupService> retrieveProfileJoinedGroups(String identity);
 
     List<GroupRpGroupService> retrieveProfileSuggestedGroups(String identity);
+
+    int retrieveGroupMembersCount(String identity);
 }
