@@ -1296,7 +1296,7 @@
                                                                                 </a>
 
                                                                                 <form th:action="@{/profile/{identity}/post/{postIdentity}(identity=${profile.identity}, postIdentity=${post.postIdentity})}"
-                                                                                      method="delete">
+                                                                                      th:method="delete">
 
                                                                                     <button type="submit"
                                                                                             class="dropdown-item">

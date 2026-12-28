@@ -1,6 +1,10 @@
 spring:
   application:
     name: mvc
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
 
 server:
   address: 0.0.0.0
