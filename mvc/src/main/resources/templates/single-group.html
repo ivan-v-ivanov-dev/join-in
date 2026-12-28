@@ -740,6 +740,8 @@
                                                   method="post"
                                                   enctype="multipart/form-data">
 
+                                                <input type="hidden" name="groupIdentity" th:if="${group != null}" th:value="${group.identity}">
+                                                <input type="hidden" name="redirectTo" value="group"/>
 
                                                 <!-- ==================== POST TEXT ==================== -->
 
@@ -1140,9 +1142,10 @@
 
                                                     <form method="post" class="d-flex px-2">
 
-                                                        <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="redirectTo" value="group"/>
                                                         <input type="hidden" name="postAuthorIdentity" th:value="${post.authorIdentity}"/>
                                                         <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
+                                                        <input type="hidden" name="groupIdentity" th:value="${group.identity}"/>
 
                                                         <button type="submit"
                                                                 th:formaction="@{/profile/{profileIdentity}/post/{postIdentity}/like(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
@@ -1241,10 +1244,12 @@
 
                                                     <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/like(profileIdentity=${profileIdentity}, commentIdentity=${comment.commentIdentity})}"
                                                           method="post" class="d-inline">
-                                                        <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="redirectTo" value="group"/>
                                                         <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
                                                         <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
                                                         <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
+                                                        <input type="hidden" name="groupIdentity" th:value="${group.identity}"/>
+
 
                                                         <button type="submit" name="reaction" value="LIKE" class="btn btn-link p-0 text-decoration-none">
                                                             Like <span th:text="${comment.likeCount}">0</span>
@@ -1253,10 +1258,11 @@
 
                                                     <form th:action="@{/profile/{profileIdentity}/comment/{commentIdentity}/dislike(profileIdentity=${profileIdentity}, commentIdentity=${comment.commentIdentity})}"
                                                           method="post" class="d-inline">
-                                                        <input type="hidden" name="redirectTo" value="feed"/>
+                                                        <input type="hidden" name="redirectTo" value="group"/>
                                                         <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
                                                         <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
                                                         <input type="hidden" name="reactionAuthorNames" th:value="${profileNames}"/>
+                                                        <input type="hidden" name="groupIdentity" th:value="${group.identity}"/>
 
                                                         <button type="submit" name="reaction" value="DISLIKE" class="btn btn-link p-0 text-decoration-none">
                                                             Dislike <span th:text="${comment.dislikeCount}">0</span>
@@ -1288,9 +1294,10 @@
                                       th:action="@{/profile/{profileIdentity}/post/{postIdentity}/comment(profileIdentity=${profileIdentity}, postIdentity=${post.postIdentity})}"
                                       method="post">
 
-                                    <input type="hidden" name="redirectTo" value="feed"/>
+                                    <input type="hidden" name="redirectTo" value="group"/>
                                     <input type="hidden" name="postAuthorIdentity" th:value="${post.authorIdentity}"/>
                                     <input type="hidden" name="commentAuthorNames" th:value="${profileNames}"/>
+                                    <input type="hidden" name="groupIdentity" th:value="${group.identity}"/>
 
                                     <input type="text"
                                            name="content"

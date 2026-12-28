@@ -1009,6 +1009,7 @@
                                                                   th:action="@{/profile/{identity}/post(identity=${profile.identity})}"
                                                                   method="post"
                                                                   enctype="multipart/form-data">
+                                                                <input type="hidden" name="redirectTo" value="profile"/>
 
 
                                                                 <!-- ==================== POST TEXT ==================== -->
@@ -1574,7 +1575,7 @@
                                                                             <input type="hidden" name="commentAuthorIdentity" th:value="${comment.authorIdentity}"/>
                                                                             <input type="hidden" name="postIdentity" th:value="${post.postIdentity}"/>
                                                                             <input type="hidden" name="reactionAuthorNames" th:value="|${profile.firstName} ${profile.lastName}|"/>
-                                                                            
+
                                                                             <button type="submit" name="reaction" value="DISLIKE" class="btn btn-link p-0 text-decoration-none">
                                                                                 Dislike <span th:text="${comment.dislikeCount}">0</span>
                                                                             </button>

@@ -176,9 +176,14 @@ public class MvcController {
     }
 
     @PostMapping(value = "/profile/{identity}/post", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public String postAPost(@PathVariable("identity") String identity, @ModelAttribute PostRq postRq) {
+    public String postAPost(@PathVariable("identity") String identity, @ModelAttribute PostRq postRq,
+                            @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         postService.post(identity, postRq);
-        return "redirect:/profile/" + identity;
+        return "feed".equals(redirectTo) ?
+                "redirect:/profile/" + identity + "/feed" :
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + identity + "/group/" + postRq.getGroupIdentity() :
+                        "redirect:/profile/" + identity;
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
@@ -188,6 +193,7 @@ public class MvcController {
                               BindingResult errors,
                               @RequestParam("postAuthorIdentity") String postAuthorIdentity,
                               @RequestParam("commentAuthorNames") String commentAuthorNames,
+                              @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         if (!errors.hasErrors()) {
             String[] names = commentAuthorNames.trim().split("\\s+", 2);
@@ -198,7 +204,9 @@ public class MvcController {
         }
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/like")
@@ -206,12 +214,15 @@ public class MvcController {
                            @PathVariable String postIdentity,
                            @RequestParam("postAuthorIdentity") String postAuthorIdentity,
                            @RequestParam("reactionAuthorNames") String reactionAuthorNames,
+                           @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                            @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         String[] names = reactionAuthorNames.trim().split("\\s+", 2);
         reactionService.likeAPost(profileIdentity, postIdentity, postAuthorIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/dislike")
@@ -219,12 +230,15 @@ public class MvcController {
                               @PathVariable String postIdentity,
                               @RequestParam("postAuthorIdentity") String postAuthorIdentity,
                               @RequestParam("reactionAuthorNames") String reactionAuthorNames,
+                              @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         String[] names = reactionAuthorNames.trim().split("\\s+", 2);
         reactionService.dislikeAPost(profileIdentity, postIdentity, postAuthorIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/haha")
@@ -232,12 +246,15 @@ public class MvcController {
                            @PathVariable String postIdentity,
                            @RequestParam("postAuthorIdentity") String postAuthorIdentity,
                            @RequestParam("reactionAuthorNames") String reactionAuthorNames,
+                           @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                            @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         String[] names = reactionAuthorNames.trim().split("\\s+", 2);
         reactionService.hahaAPost(profileIdentity, postIdentity, postAuthorIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/angry")
@@ -245,12 +262,15 @@ public class MvcController {
                             @PathVariable String postIdentity,
                             @RequestParam("postAuthorIdentity") String postAuthorIdentity,
                             @RequestParam("reactionAuthorNames") String reactionAuthorNames,
+                            @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                             @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         String[] names = reactionAuthorNames.trim().split("\\s+", 2);
         reactionService.angryAPost(profileIdentity, postIdentity, postAuthorIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/like")
@@ -259,13 +279,16 @@ public class MvcController {
                               @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
                               @RequestParam("postIdentity") String postIdentity,
                               @RequestParam("reactionAuthorNames") String reactionAuthorNames,
+                              @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         String[] names = reactionAuthorNames.trim().split("\\s+", 2);
         reactionService.likeComment(profileIdentity, commentIdentity, commentAuthorIdentity,
                 postIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @PostMapping("/profile/{profileIdentity}/comment/{commentIdentity}/dislike")
@@ -274,13 +297,16 @@ public class MvcController {
                                  @RequestParam("commentAuthorIdentity") String commentAuthorIdentity,
                                  @RequestParam("postIdentity") String postIdentity,
                                  @RequestParam("reactionAuthorNames") String reactionAuthorNames,
+                                 @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                                  @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
         String[] names = reactionAuthorNames.trim().split("\\s+", 2);
         reactionService.dislikeComment(profileIdentity, commentIdentity, commentAuthorIdentity,
                 postIdentity, names[0], names[1]);
         return "feed".equals(redirectTo) ?
                 "redirect:/profile/" + profileIdentity + "/feed" :
-                "redirect:/profile/" + profileIdentity;
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + profileIdentity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + profileIdentity;
     }
 
     @GetMapping("/profile/{identity}/group/{groupIdentity}")
