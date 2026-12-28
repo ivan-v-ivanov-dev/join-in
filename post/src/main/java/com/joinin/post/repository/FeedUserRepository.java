@@ -15,4 +15,7 @@ public interface FeedUserRepository extends CassandraRepository<FeedUserEntity, 
             WHERE user_identity = ?0
             """)
     List<FeedUserEntity> findFeedByUserIdentity(String userIdentity);
+
+    @Query("SELECT * FROM feed_by_user WHERE post_identity = ?0 ALLOW FILTERING")
+    List<FeedUserEntity> findAllByPostIdentity(String postIdentity);
 }

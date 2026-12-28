@@ -17,8 +17,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -237,5 +240,52 @@ public class PostServiceImpl implements PostService {
         log.info("Retrieve comments for all posts");
 
         return posts;
+    }
+
+    @Override
+    public void deleteAPost(String profileIdentity, String postIdentity) {
+        Optional<PostByIdEntity> postOptional = postByIdRepository.findById(postIdentity);
+
+        if (postOptional.isEmpty()) {
+            log.warn("No post with that id: Post identity: " + postIdentity);
+            return;
+        }
+
+        PostByIdEntity post = postOptional.get();
+
+        List<CommentByPostEntity> comments = commentByPostRepository.findAllByPostIdentity(postIdentity);
+        List<String> commentIdentities = comments.stream()
+                .map(comment -> comment.getPrimaryKey().getCommentIdentity())
+                .toList();
+
+        // TODO Send message to reaction service with the comment identoties and post identity
+
+
+        deleteComments(postIdentity, comments);
+        deletePostCopies(post);
+
+        postByIdRepository.deleteById(postIdentity);
+    }
+
+    private void deleteComments(String postIdentity, List<CommentByPostEntity> comments) {
+        comments.forEach(comment -> commentByAuthorRepository.deleteComment(
+                comment.getAuthorIdentity(),
+                comment.getPrimaryKey().getCreatedAt(),
+                comment.getPrimaryKey().getCommentIdentity()));
+
+        commentByPostRepository.deleteAllByPostIdentity(postIdentity);
+    }
+
+    private void deletePostCopies(PostByIdEntity post) {
+        String postIdentity = post.getPostIdentity();
+        LocalDateTime createdAt = post.getCreatedAt();
+
+        feedUserRepository.deleteAll(feedUserRepository.findAllByPostIdentity(postIdentity));
+
+        if (StringUtils.hasText(post.getGroupIdentity())) {
+            postByGroupRepository.deletePost(post.getGroupIdentity(), createdAt, postIdentity);
+        }
+
+        postByAuthorRepository.deletePost(post.getAuthorIdentity(), createdAt, postIdentity);
     }
 }

@@ -15,4 +15,10 @@ public interface CommentByPostRepository extends CassandraRepository<CommentByPo
             WHERE post_identity = ?0
             """)
     List<CommentByPostEntity> findByPostIdentity(String postIdentity);
+
+    @Query("SELECT * FROM comments_by_post WHERE post_identity = ?0")
+    List<CommentByPostEntity> findAllByPostIdentity(String postIdentity);
+
+    @Query("DELETE FROM comments_by_post WHERE post_identity = ?0")
+    void deleteAllByPostIdentity(String postIdentity);
 }
