@@ -84,8 +84,8 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void deleteAPost(String profileIdentity, String postIdentity, String groupIdentity) {
-        gatewayClient.deleteAPost(profileIdentity, postIdentity, groupIdentity);
+    public void deleteAPost(String profileIdentity, String postIdentity) {
+        gatewayClient.deleteAPost(profileIdentity, postIdentity);
         log.info("Delete a post: Post identity: " + postIdentity);
     }
 }

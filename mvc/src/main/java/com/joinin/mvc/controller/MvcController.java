@@ -191,7 +191,7 @@ public class MvcController {
                               @PathVariable("postIdentity") String postIdentity,
                               @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
                               @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
-        postService.deleteAPost(identity, postIdentity, groupIdentity);
+        postService.deleteAPost(identity, postIdentity);
         return "profile".equals(redirectTo) ?
                 "redirect:/profile/" + identity :
                 "group".equals(redirectTo) ?

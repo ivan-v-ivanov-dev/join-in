@@ -180,6 +180,5 @@ public interface GatewayClient {
 
     @DeleteMapping("/profile/{profileIdentity}/post/{postIdentity}")
     void deleteAPost(@PathVariable("profileIdentity") String profileIdentity,
-                     @PathVariable("postIdentity") String postIdentity,
-                     @RequestParam(value = "groupIdentity") String groupIdentity);
+                     @PathVariable("postIdentity") String postIdentity);
 }
