@@ -102,8 +102,8 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public void deleteAPost(String profileIdentity, String postIdentity, String groupIdentity) {
-        KafkaMessage deleteAPostMessage = new DeletePost(profileIdentity, postIdentity, groupIdentity);
+    public void deleteAPost(String profileIdentity, String postIdentity) {
+        KafkaMessage deleteAPostMessage = new DeletePost(profileIdentity, postIdentity);
         kafkaTemplate.send(deleteAPostTopic, deleteAPostMessage);
         log.info("Delete a post message sent to Post service: Post identity: " + postIdentity);
     }
