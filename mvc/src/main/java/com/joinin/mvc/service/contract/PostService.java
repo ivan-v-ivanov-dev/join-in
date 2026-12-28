@@ -24,4 +24,6 @@ public interface PostService {
     int retrieveGroupPostsCount(String groupIdentity);
 
     List<Post> retrieveGroupsPostsByGroupIdentity(String groupIdentity);
+
+    void deleteAPost(String profileIdentity, String postIdentity, String groupIdentity);
 }

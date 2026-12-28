@@ -186,6 +186,19 @@ public class MvcController {
                         "redirect:/profile/" + identity;
     }
 
+    @DeleteMapping("/profile/{identity}/post/{postIdentity}")
+    public String deleteAPost(@PathVariable("identity") String identity,
+                              @PathVariable("postIdentity") String postIdentity,
+                              @RequestParam(value = "groupIdentity", required = false) String groupIdentity,
+                              @RequestParam(value = "redirectTo", defaultValue = "profile") String redirectTo) {
+        postService.deleteAPost(identity, postIdentity, groupIdentity);
+        return "profile".equals(redirectTo) ?
+                "redirect:/profile/" + identity :
+                "group".equals(redirectTo) ?
+                        "redirect:/profile/" + identity + "/group/" + groupIdentity :
+                        "redirect:/profile/" + identity + "feed";
+    }
+
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
     public String commentPost(@PathVariable String profileIdentity,
                               @PathVariable String postIdentity,

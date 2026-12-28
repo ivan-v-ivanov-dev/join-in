@@ -1295,8 +1295,8 @@
                                                                                     Edit post
                                                                                 </a>
 
-                                                                                <form th:action="@{/posts/{identity}/delete(identity=${post.postIdentity})}"
-                                                                                      method="post">
+                                                                                <form th:action="@{/profile/{identity}/post/{postIdentity}(identity=${profile.identity}, postIdentity=${post.postIdentity})}"
+                                                                                      method="delete">
 
                                                                                     <button type="submit"
                                                                                             class="dropdown-item">

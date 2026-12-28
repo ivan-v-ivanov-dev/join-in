@@ -177,4 +177,9 @@ public interface GatewayClient {
 
     @GetMapping("/group/{identity}/posts")
     List<PostRpGatewayService> retrieveGroupsPostsByGroupIdentity(@PathVariable String identity);
+
+    @DeleteMapping("/profile/{profileIdentity}/post/{postIdentity}")
+    void deleteAPost(@PathVariable("profileIdentity") String profileIdentity,
+                     @PathVariable("postIdentity") String postIdentity,
+                     @RequestParam(value = "groupIdentity") String groupIdentity);
 }

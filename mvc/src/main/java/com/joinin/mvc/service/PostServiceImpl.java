@@ -82,4 +82,10 @@ public class PostServiceImpl implements PostService {
                 .map(postMapper::fromPostRpGatewayServicetoPost)
                 .toList();
     }
+
+    @Override
+    public void deleteAPost(String profileIdentity, String postIdentity, String groupIdentity) {
+        gatewayClient.deleteAPost(profileIdentity, postIdentity, groupIdentity);
+        log.info("Delete a post: Post identity: " + postIdentity);
+    }
 }
