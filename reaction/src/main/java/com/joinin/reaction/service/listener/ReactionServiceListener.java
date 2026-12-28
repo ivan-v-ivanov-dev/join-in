@@ -2,6 +2,7 @@ package com.joinin.reaction.service.listener;
 
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.CommentReaction;
+import com.join_in.kafka_models.messages.DeletePostAndCommentReactions;
 import com.join_in.kafka_models.messages.NewRegisteredUserInfo;
 import com.join_in.kafka_models.messages.PostReaction;
 import com.joinin.reaction.service.contract.CommentService;
@@ -100,5 +101,16 @@ public class ReactionServiceListener {
         commentService.dislikeAComment(commentReaction.profileIdentity(), commentReaction.commentIdentity(),
                 commentReaction.commentAuthorIdentity(), commentReaction.postIdentity(),
                 commentReaction.reactionAuthorFirstName(),commentReaction.reactionAuthorLastName());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.delete-post-and-comment-reactions}",
+            groupId = "${spring.kafka.group-id}")
+    public void deletePostAndCommentsReaction(KafkaMessage message) {
+        DeletePostAndCommentReactions deletePostAndCommentReactionsMessage = (DeletePostAndCommentReactions) message;
+        log.info("New delete post and comments reactions message received from Post service. Post identity: " +
+                deletePostAndCommentReactionsMessage.postIdentity());
+        commentService.deleteCommentReactions(deletePostAndCommentReactionsMessage.commentIdentities());
+        postService.deletePostReactions(deletePostAndCommentReactionsMessage.postIdentity());
     }
 }

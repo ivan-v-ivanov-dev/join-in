@@ -88,4 +88,10 @@ public interface PostRepository extends Neo4jRepository<Post, String> {
             """)
     void angryAPost(@Param("profileIdentity") String profileIdentity,
                     @Param("postIdentity") String postIdentity);
+
+    @Query("""
+            MATCH (post:Post {identity: $postIdentity})
+            DETACH DELETE post
+            """)
+    void deletePostWithReactions(@Param("postIdentity") String postIdentity);
 }

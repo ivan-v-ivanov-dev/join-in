@@ -81,4 +81,13 @@ public class CommentServiceImpl implements CommentService {
             log.info("Send dislike a comment notification");
         }
     }
+
+    @Override
+    public void deleteCommentReactions(List<String> commentIdentities) {
+        if (commentIdentities == null || commentIdentities.isEmpty()) {
+            return;
+        }
+        commentRepository.deleteCommentsWithReactions(commentIdentities);
+        log.info("Remove all comments reactions");
+    }
 }

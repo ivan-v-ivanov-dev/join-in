@@ -27,6 +27,7 @@ spring:
       angry-a-post-notification: angry-a-post-notification
       like-a-comment-notification: like-a-comment-notification
       dislike-a-comment-notification: dislike-a-comment-notification
+      delete-post-and-comment-reactions: delete-post-and-comment-reactions
 
 #Post service Feign client
 post:

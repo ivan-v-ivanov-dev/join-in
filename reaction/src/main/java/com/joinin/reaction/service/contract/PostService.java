@@ -20,4 +20,6 @@ public interface PostService {
 
     void angryAPost(String profileIdentity, String postIdentity, String postAuthorIdentity,
                     String reactionAuthorFirstName, String reactionAuthorLastName);
+
+    void deletePostReactions(String postIdentity);
 }

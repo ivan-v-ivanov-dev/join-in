@@ -14,4 +14,6 @@ public interface CommentService {
 
     void dislikeAComment(String profileIdentity, String commentIdentity, String commentAuthorIdentity,
                          String postIdentity, String reactionAuthorFirstName, String reactionAuthorLastName);
+
+    void deleteCommentReactions(List<String> commentIdentities);
 }

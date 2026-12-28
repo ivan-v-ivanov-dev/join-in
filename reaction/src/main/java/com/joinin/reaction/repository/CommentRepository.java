@@ -63,4 +63,11 @@ public interface CommentRepository extends Neo4jRepository<Comment, String> {
             """)
     void dislikeAComment(@Param("profileIdentity") String profileIdentity,
                          @Param("commentIdentity") String commentIdentity);
+
+    @Query("""
+            MATCH (comment:Comment)
+            WHERE comment.identity IN $commentIdentities
+            DETACH DELETE comment
+            """)
+    void deleteCommentsWithReactions(@Param("commentIdentities") List<String> commentIdentities);
 }

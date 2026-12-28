@@ -114,4 +114,10 @@ public class PostServiceImpl implements PostService {
             log.info("Send angry a post notification");
         }
     }
+
+    @Override
+    public void deletePostReactions(String postIdentity) {
+        postRepository.deletePostWithReactions(postIdentity);
+        log.info("Delete post reactions. Post identity: " + postIdentity);
+    }
 }
