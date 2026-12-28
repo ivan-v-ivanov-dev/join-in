@@ -2,6 +2,7 @@ package com.joinin.post.service;
 
 import com.join_in.common_models.*;
 import com.join_in.kafka_models.KafkaMessage;
+import com.join_in.kafka_models.messages.DeletePostAndCommentReactions;
 import com.join_in.kafka_models.messages.Notification;
 import com.join_in.kafka_models.messages.PostImage;
 import com.joinin.post.mapper.*;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -52,6 +54,8 @@ public class PostServiceImpl implements PostService {
     private String postAnImageTopic;
     @Value("${spring.kafka.topic.post-a-comment-notification}")
     private String postACommentNotificationTopic;
+    @Value("${spring.kafka.topic.delete-post-and-comment-reactions}")
+    private String deletePostAndCommentReactionsTopic;
 
     @Override
     public List<PostRpPostService> retrievePostsByAuthor(String identity) {
@@ -257,14 +261,16 @@ public class PostServiceImpl implements PostService {
         List<String> commentIdentities = comments.stream()
                 .map(comment -> comment.getPrimaryKey().getCommentIdentity())
                 .toList();
-
-        // TODO Send message to reaction service with the comment identoties and post identity
-
+        KafkaMessage deletePostAndCommentsReactionsMessage =
+                new DeletePostAndCommentReactions(postIdentity, commentIdentities.isEmpty() ? new ArrayList<>() : commentIdentities);
+        kafkaTemplate.send(deletePostAndCommentReactionsTopic, deletePostAndCommentsReactionsMessage);
+        log.info("Delete post and comments reactions message sent to Reaction service: Post identity: " + postIdentity);
 
         deleteComments(postIdentity, comments);
         deletePostCopies(post);
 
         postByIdRepository.deleteById(postIdentity);
+        log.info("Post deleted. Post identity: " + postIdentity);
     }
 
     private void deleteComments(String postIdentity, List<CommentByPostEntity> comments) {
@@ -274,6 +280,7 @@ public class PostServiceImpl implements PostService {
                 comment.getPrimaryKey().getCommentIdentity()));
 
         commentByPostRepository.deleteAllByPostIdentity(postIdentity);
+        log.info("Comments for post deleted. Post identity: " + postIdentity);
     }
 
     private void deletePostCopies(PostByIdEntity post) {
