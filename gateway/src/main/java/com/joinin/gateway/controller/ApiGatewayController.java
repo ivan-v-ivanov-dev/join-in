@@ -187,6 +187,13 @@ public class ApiGatewayController {
         postService.postAPost(identity, postGatewayRq);
     }
 
+    @DeleteMapping("/profile/{profileIdentity}/post/{postIdentity}")
+    public void deleteAPost(@PathVariable("profileIdentity") String profileIdentity,
+                            @PathVariable("postIdentity") String postIdentity,
+                            @RequestParam(value = "groupIdentity") String groupIdentity) {
+        postService.deleteAPost(profileIdentity, postIdentity, groupIdentity);
+    }
+
     @PostMapping("/profile/{profileIdentity}/post/{postIdentity}/comment")
     public void postAComment(@PathVariable("profileIdentity") String profileIdentity,
                              @PathVariable("postIdentity") String postIdentity,

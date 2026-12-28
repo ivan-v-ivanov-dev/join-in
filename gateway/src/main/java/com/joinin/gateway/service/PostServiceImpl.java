@@ -6,6 +6,7 @@ import com.join_in.common_models.PostRpGatewayService;
 import com.join_in.common_models.PostRpPostService;
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.Comment;
+import com.join_in.kafka_models.messages.DeletePost;
 import com.join_in.kafka_models.messages.Post;
 import com.joinin.gateway.mapper.PostMapper;
 import com.joinin.gateway.service.contract.PostService;
@@ -31,6 +32,8 @@ public class PostServiceImpl implements PostService {
     private String postAPostTopic;
     @Value("${spring.kafka.topic.post-a-comment}")
     private String postACommentTopic;
+    @Value("${spring.kafka.topic.delete-a-post}")
+    private String deleteAPostTopic;
 
     @Override
     public List<PostRpGatewayService> retrieveProfilePosts(String identity) {
@@ -96,5 +99,12 @@ public class PostServiceImpl implements PostService {
         return posts.stream()
                 .map(postMapper::fromPostRpPostServicetoPostRpGatewayService)
                 .toList();
+    }
+
+    @Override
+    public void deleteAPost(String profileIdentity, String postIdentity, String groupIdentity) {
+        KafkaMessage deleteAPostMessage = new DeletePost(profileIdentity, postIdentity, groupIdentity);
+        kafkaTemplate.send(deleteAPostTopic, deleteAPostMessage);
+        log.info("Delete a post message sent to Post service: Post identity: " + postIdentity);
     }
 }
