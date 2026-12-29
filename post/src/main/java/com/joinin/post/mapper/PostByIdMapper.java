@@ -146,7 +146,7 @@ public class PostByIdMapper {
         }
     }
 
-    public EditPostRpPostService fromPostByIdEntitytoEditPostRpPostService(PostByIdEntity post) {
+    public EditPostRpPostService fromPostByIdEntitytoEditPostRpPostService(PostByIdEntity post, String postImage) {
         return new EditPostRpPostService(
                 post.getPostIdentity(),
                 post.getAuthorIdentity(),
@@ -156,7 +156,7 @@ public class PostByIdMapper {
                 post.isHasImage(),
                 post.isHasVideo(),
                 post.isPoll(),
-                post.getImageIdentity(),
+                postImage,
                 post.getYoutubeUrl(),
                 post.getPollQuestion(),
                 mapEditPollOptions(post.getPollOptions())

@@ -296,7 +296,11 @@ public class PostServiceImpl implements PostService {
     @Override
     public EditPostRpPostService retrieveAPostByPostIdentity(String identity) {
         PostByIdEntity post = postByIdRepository.findByPostIdentity(identity).get();
+        String postImage = null;
+        if (post.isHasImage()) {
+            postImage = mediaServiceClient.retrievePostImage(post.getPostIdentity());
+        }
         log.info("Retrieve a post by post identity. Post identity: " + post.getPostIdentity());
-        return postByIdMapper.fromPostByIdEntitytoEditPostRpPostService(post);
+        return postByIdMapper.fromPostByIdEntitytoEditPostRpPostService(post, postImage);
     }
 }
