@@ -1,9 +1,6 @@
 package com.joinin.mvc.controller;
 
-import com.joinin.mvc.model.CommentRq;
-import com.joinin.mvc.model.EditProfileRq;
-import com.joinin.mvc.model.PostRq;
-import com.joinin.mvc.model.RegisterRq;
+import com.joinin.mvc.model.*;
 import com.joinin.mvc.service.contract.*;
 import feign.FeignException;
 import jakarta.validation.Valid;
@@ -86,8 +83,8 @@ public class MvcController {
             model.addAttribute("conversations", messageService.retrieveConversations(identity));
             model.addAttribute("onlineStatus", messageService.retrieveProfileOnlineStatus(identity));
             return "profile";
-        } catch (ResourceAccessException resourceAccessException) {
-            model.addAttribute("error", resourceAccessException.getMessage());
+        } catch (ResourceAccessException | FeignException exception) {
+            model.addAttribute("error", exception.getMessage());
             return "error";
         }
     }
@@ -108,8 +105,8 @@ public class MvcController {
             model.addAttribute("suggestedGroups", groupService.retrieveProfileSuggestedGroups(identity));
             model.addAttribute("posts", postService.retrieveProfileFeedPosts(identity));
             return "feed";
-        } catch (ResourceAccessException resourceAccessException) {
-            model.addAttribute("error", resourceAccessException.getMessage());
+        } catch (ResourceAccessException | FeignException exception) {
+            model.addAttribute("error", exception.getMessage());
             return "error";
         }
     }
@@ -127,8 +124,8 @@ public class MvcController {
             model.addAttribute("conversations", messageService.retrieveConversations(identity));
             model.addAttribute("editProfile", profileService.retrieveEditProfileRequest(identity));
             return "edit-profile";
-        } catch (ResourceAccessException resourceAccessException) {
-            model.addAttribute("error", resourceAccessException.getMessage());
+        } catch (ResourceAccessException | FeignException exception) {
+            model.addAttribute("error", exception.getMessage());
             return "error";
         }
     }
@@ -340,12 +337,29 @@ public class MvcController {
             model.addAttribute("groupsMembersCount", groupService.retrieveGroupMembersCount(groupIdentity));
             model.addAttribute("posts", postService.retrieveGroupsPostsByGroupIdentity(groupIdentity));
             return "single-group";
-        } catch (ResourceAccessException resourceAccessException) {
-            model.addAttribute("error", resourceAccessException.getMessage());
+        } catch (ResourceAccessException | FeignException exception) {
+            model.addAttribute("error", exception.getMessage());
             return "error";
         }
     }
 
+    @GetMapping("/post/{identity}")
+    public String retrieveAPost(@PathVariable("identity") String identity,
+                                Model model) {
+        try {
+            model.addAttribute("post", postService.retrievePostByPostIdentity(identity));
+            return "edit-post";
+        } catch (ResourceAccessException | FeignException exception) {
+            model.addAttribute("error", exception.getMessage());
+            return "error";
+        }
+    }
+
+    @PostMapping(value = "/post", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public String updateAPost(@ModelAttribute EditPostRq editPostRq) {
+        postService.updatePost(editPostRq);
+        return "redirect:/profile/" + editPostRq.getAuthorIdentity();
+    }
 
     @GetMapping("/health")
     public String health() {

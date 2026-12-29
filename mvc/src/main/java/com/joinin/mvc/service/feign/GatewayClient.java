@@ -181,4 +181,7 @@ public interface GatewayClient {
     @DeleteMapping("/profile/{profileIdentity}/post/{postIdentity}")
     void deleteAPost(@PathVariable("profileIdentity") String profileIdentity,
                      @PathVariable("postIdentity") String postIdentity);
+
+    @GetMapping("/post/{identity}")
+    EditPostRpGatewayService retrievePostByPostIdentity(@PathVariable String identity);
 }

@@ -38,4 +38,8 @@ public interface PostMapper {
     }
 
     CommentGatewayRq fromCommentRqToCommentGatewayRq(CommentRq commentRq);
+
+    EditPost fromEditPostRpGatewayServicetoEditPost(EditPostRpGatewayService editPostRpGatewayService);
+
+    EditPollOption fromEditPollOptionRpGatewayServicetoEditPollOption(EditPollOptionRpGatewayService pollOption);
 }

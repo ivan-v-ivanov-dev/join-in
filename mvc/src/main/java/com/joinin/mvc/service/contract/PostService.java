@@ -1,8 +1,6 @@
 package com.joinin.mvc.service.contract;
 
-import com.joinin.mvc.model.CommentRq;
-import com.joinin.mvc.model.Post;
-import com.joinin.mvc.model.PostRq;
+import com.joinin.mvc.model.*;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -26,4 +24,8 @@ public interface PostService {
     List<Post> retrieveGroupsPostsByGroupIdentity(String groupIdentity);
 
     void deleteAPost(String profileIdentity, String postIdentity);
+
+    EditPost retrievePostByPostIdentity(String identity);
+
+    void updatePost(EditPostRq editPostRq);
 }

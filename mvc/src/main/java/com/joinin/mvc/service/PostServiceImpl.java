@@ -1,10 +1,9 @@
 package com.joinin.mvc.service;
 
+import com.join_in.common_models.EditPostRpGatewayService;
 import com.join_in.common_models.PostRpGatewayService;
 import com.joinin.mvc.mappers.PostMapper;
-import com.joinin.mvc.model.CommentRq;
-import com.joinin.mvc.model.Post;
-import com.joinin.mvc.model.PostRq;
+import com.joinin.mvc.model.*;
 import com.joinin.mvc.service.contract.PostService;
 import com.joinin.mvc.service.feign.GatewayClient;
 import lombok.RequiredArgsConstructor;
@@ -87,5 +86,17 @@ public class PostServiceImpl implements PostService {
     public void deleteAPost(String profileIdentity, String postIdentity) {
         gatewayClient.deleteAPost(profileIdentity, postIdentity);
         log.info("Delete a post: Post identity: " + postIdentity);
+    }
+
+    @Override
+    public EditPost retrievePostByPostIdentity(String identity) {
+        EditPostRpGatewayService editPostRpGatewayService = gatewayClient.retrievePostByPostIdentity(identity);
+        log.info("Retrieve a post by post identity. Post identity: " + editPostRpGatewayService.postIdentity());
+        return postMapper.fromEditPostRpGatewayServicetoEditPost(editPostRpGatewayService);
+    }
+
+    @Override
+    public void updatePost(EditPostRq editPostRq) {
+
     }
 }
