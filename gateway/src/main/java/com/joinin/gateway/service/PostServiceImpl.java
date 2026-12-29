@@ -4,6 +4,7 @@ import com.join_in.common_models.*;
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.Comment;
 import com.join_in.kafka_models.messages.DeletePost;
+import com.join_in.kafka_models.messages.EditPost;
 import com.join_in.kafka_models.messages.Post;
 import com.joinin.gateway.mapper.PostMapper;
 import com.joinin.gateway.service.contract.PostService;
@@ -31,6 +32,8 @@ public class PostServiceImpl implements PostService {
     private String postACommentTopic;
     @Value("${spring.kafka.topic.delete-a-post}")
     private String deleteAPostTopic;
+    @Value("${spring.kafka.topic.edit-a-post}")
+    private String editAPostTopic;
 
     @Override
     public List<PostRpGatewayService> retrieveProfilePosts(String identity) {
@@ -110,5 +113,19 @@ public class PostServiceImpl implements PostService {
         EditPostRpPostService editPostRpPostService = postServiceClient.retrieveAPostByPostIdentity(identity);
         log.info("Retrieve a post by post identity from Post service. Post identity: " + editPostRpPostService.postIdentity());
         return postMapper.fromEditPostRpPostServicetoEditPostRpGatewayService(editPostRpPostService);
+    }
+
+    @Override
+    public void updateAPost(EditPostGatewayRq editPostGatewayRq) {
+        KafkaMessage updatePostMessage = new EditPost(editPostGatewayRq.postIdentity(),
+                editPostGatewayRq.authorIdentity(),
+                editPostGatewayRq.groupIdentity(),
+                editPostGatewayRq.content(),
+                editPostGatewayRq.image(),
+                editPostGatewayRq.youtubeUrl(),
+                editPostGatewayRq.pollQuestion(),
+                editPostGatewayRq.pollOptions().stream().map(EditPollOptionsGatewayRq::optionText).toList());
+        kafkaTemplate.send(editAPostTopic, updatePostMessage);
+        log.info("Update a post message sent to Post service. Post identity: " + editPostGatewayRq.postIdentity());
     }
 }

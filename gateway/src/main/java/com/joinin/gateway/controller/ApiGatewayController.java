@@ -291,6 +291,11 @@ public class ApiGatewayController {
         return postService.retrievePostByPostIdentity(identity);
     }
 
+    @PostMapping("/post")
+    public void updateAPost(@RequestBody EditPostGatewayRq editPostGatewayRq) {
+        postService.updateAPost(editPostGatewayRq);
+    }
+
     @GetMapping("/health")
     public String health() {
         return "API Gateway service is HEALTHY.";

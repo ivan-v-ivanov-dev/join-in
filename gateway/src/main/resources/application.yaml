@@ -28,6 +28,7 @@ spring:
       like-a-comment: like-a-comment
       dislike-a-comment: dislike-a-comment
       delete-a-post: delete-a-post
+      edit-a-post: edit-a-post
 
 #Identity service Feign client
 identity:

@@ -1,10 +1,6 @@
 package com.joinin.gateway.service.contract;
 
-import com.join_in.common_models.CommentGatewayRq;
-import com.join_in.common_models.EditPostRpGatewayService;
-import com.join_in.common_models.PostGatewayRq;
-import com.join_in.common_models.PostRpGatewayService;
-import org.springframework.web.bind.annotation.RequestParam;
+import com.join_in.common_models.*;
 
 import java.util.List;
 
@@ -29,4 +25,6 @@ public interface PostService {
     void deleteAPost(String profileIdentity, String postIdentity);
 
     EditPostRpGatewayService retrievePostByPostIdentity(String identity);
+
+    void updateAPost(EditPostGatewayRq editPostGatewayRq);
 }
