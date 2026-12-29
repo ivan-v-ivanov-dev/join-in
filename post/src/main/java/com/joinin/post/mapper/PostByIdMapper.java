@@ -1,5 +1,7 @@
 package com.joinin.post.mapper;
 
+import com.join_in.common_models.EditPollOptionRpPostService;
+import com.join_in.common_models.EditPostRpPostService;
 import com.joinin.post.model.PollOption;
 import com.joinin.post.model.PostByIdEntity;
 import lombok.AllArgsConstructor;
@@ -142,5 +144,34 @@ public class PostByIdMapper {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("Unable to generate poll option identity", e);
         }
+    }
+
+    public EditPostRpPostService fromPostByIdEntitytoEditPostRpPostService(PostByIdEntity post) {
+        return new EditPostRpPostService(
+                post.getPostIdentity(),
+                post.getAuthorIdentity(),
+                post.getGroupIdentity(),
+                post.getContent(),
+                post.isHasText(),
+                post.isHasImage(),
+                post.isHasVideo(),
+                post.isPoll(),
+                post.getImageIdentity(),
+                post.getYoutubeUrl(),
+                post.getPollQuestion(),
+                mapEditPollOptions(post.getPollOptions())
+        );
+    }
+
+    private List<EditPollOptionRpPostService> mapEditPollOptions(List<PollOption> pollOptions) {
+        if (pollOptions == null) {
+            return List.of();
+        }
+
+        return pollOptions.stream()
+                .map(option -> new EditPollOptionRpPostService(
+                        option.getOptionIdentity(),
+                        option.getOptionText()))
+                .toList();
     }
 }

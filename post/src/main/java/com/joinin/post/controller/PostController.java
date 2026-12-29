@@ -1,5 +1,6 @@
 package com.joinin.post.controller;
 
+import com.join_in.common_models.EditPostRpPostService;
 import com.join_in.common_models.PostRpPostService;
 import com.joinin.post.service.contract.CommentService;
 import com.joinin.post.service.contract.PostService;
@@ -58,5 +59,10 @@ public class PostController {
     @GetMapping("/group/{identity}/posts")
     public List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(@PathVariable String identity) {
         return postService.retrieveGroupsPostsByGroupIdentity(identity);
+    }
+
+    @GetMapping("/post/{identity}")
+    public EditPostRpPostService retrieveAPostByPostIdentity(@PathVariable String identity) {
+        return postService.retrieveAPostByPostIdentity(identity);
     }
 }

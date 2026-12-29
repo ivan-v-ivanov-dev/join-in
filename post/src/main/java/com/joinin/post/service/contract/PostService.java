@@ -1,5 +1,6 @@
 package com.joinin.post.service.contract;
 
+import com.join_in.common_models.EditPostRpPostService;
 import com.join_in.common_models.PostRpPostService;
 
 import java.util.List;
@@ -23,4 +24,6 @@ public interface PostService {
     List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(String identity);
 
     void deleteAPost(String profileIdentity, String postIdentity);
+
+    EditPostRpPostService retrieveAPostByPostIdentity(String identity);
 }

@@ -268,14 +268,7 @@ public class PostServiceImpl implements PostService {
         kafkaTemplate.send(deletePostAndCommentReactionsTopic, deletePostAndCommentsReactionsMessage);
         log.info("Delete post and comments reactions message sent to Reaction service: Post identity: " + postIdentity);
 
-        deleteComments(postIdentity, comments);
-        deletePostCopies(post);
-
-        postByIdRepository.deleteById(postIdentity);
-        log.info("Post deleted. Post identity: " + postIdentity);
-    }
-
-    private void deleteComments(String postIdentity, List<CommentByPostEntity> comments) {
+        //delete comments
         comments.forEach(comment -> commentByAuthorRepository.deleteComment(
                 comment.getAuthorIdentity(),
                 comment.getPrimaryKey().getCreatedAt(),
@@ -283,18 +276,27 @@ public class PostServiceImpl implements PostService {
 
         commentByPostRepository.deleteAllByPostIdentity(postIdentity);
         log.info("Comments for post deleted. Post identity: " + postIdentity);
-    }
 
-    private void deletePostCopies(PostByIdEntity post) {
-        String postIdentity = post.getPostIdentity();
+        // delete post copies
+        String postIdentityToBeDeleted = post.getPostIdentity();
         LocalDateTime createdAt = post.getCreatedAt();
 
-        feedUserRepository.deleteAll(feedUserRepository.findAllByPostIdentity(postIdentity));
+        feedUserRepository.deleteAll(feedUserRepository.findAllByPostIdentity(postIdentityToBeDeleted));
 
         if (StringUtils.hasText(post.getGroupIdentity())) {
-            postByGroupRepository.deletePost(post.getGroupIdentity(), createdAt, postIdentity);
+            postByGroupRepository.deletePost(post.getGroupIdentity(), createdAt, postIdentityToBeDeleted);
         }
 
-        postByAuthorRepository.deletePost(post.getAuthorIdentity(), createdAt, postIdentity);
+        postByAuthorRepository.deletePost(post.getAuthorIdentity(), createdAt, postIdentityToBeDeleted);
+
+        postByIdRepository.deleteById(postIdentityToBeDeleted);
+        log.info("Post deleted. Post identity: " + postIdentityToBeDeleted);
+    }
+
+    @Override
+    public EditPostRpPostService retrieveAPostByPostIdentity(String identity) {
+        PostByIdEntity post = postByIdRepository.findByPostIdentity(identity).get();
+        log.info("Retrieve a post by post identity. Post identity: " + post.getPostIdentity());
+        return postByIdMapper.fromPostByIdEntitytoEditPostRpPostService(post);
     }
 }
