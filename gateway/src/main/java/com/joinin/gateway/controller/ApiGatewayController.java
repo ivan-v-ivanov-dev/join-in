@@ -286,6 +286,11 @@ public class ApiGatewayController {
         return postService.retrieveGroupsPostsByGroupIdentity(identity);
     }
 
+    @GetMapping("/post/{identity}")
+    public EditPostRpGatewayService retrievePostByPostIdentity(@PathVariable String identity) {
+        return postService.retrievePostByPostIdentity(identity);
+    }
+
     @GetMapping("/health")
     public String health() {
         return "API Gateway service is HEALTHY.";

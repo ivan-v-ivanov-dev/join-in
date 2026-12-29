@@ -12,4 +12,8 @@ public interface PostMapper {
     PollOptionRpGatewayService fromPollOptionRpPostServicetoPollOptionRpGatewayService(PollOptionRpPostService pollOption);
 
     CommentRpGatewayService fromCommentRpPostServicetoCommentRpGatewayService(CommentRpPostService comment);
+
+    EditPostRpGatewayService fromEditPostRpPostServicetoEditPostRpGatewayService(EditPostRpPostService editPostRpPostService);
+
+    EditPollOptionRpGatewayService fromEditPollOptionRpPostServicetoEditPollOptionRpGatewayService(EditPollOptionRpPostService pollOption);
 }

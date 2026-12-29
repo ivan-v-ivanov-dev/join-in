@@ -1,5 +1,6 @@
 package com.joinin.gateway.service.feign;
 
+import com.join_in.common_models.EditPostRpPostService;
 import com.join_in.common_models.PostRpPostService;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,4 +27,7 @@ public interface PostServiceClient {
 
     @GetMapping("/group/{identity}/posts")
     List<PostRpPostService> retrieveGroupsPostsByGroupIdentity(@PathVariable String identity);
+
+    @GetMapping("/post/{identity}")
+    EditPostRpPostService retrieveAPostByPostIdentity(@PathVariable String identity);
 }

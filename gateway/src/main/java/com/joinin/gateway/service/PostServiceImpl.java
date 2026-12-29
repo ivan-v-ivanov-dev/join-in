@@ -1,9 +1,6 @@
 package com.joinin.gateway.service;
 
-import com.join_in.common_models.CommentGatewayRq;
-import com.join_in.common_models.PostGatewayRq;
-import com.join_in.common_models.PostRpGatewayService;
-import com.join_in.common_models.PostRpPostService;
+import com.join_in.common_models.*;
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.Comment;
 import com.join_in.kafka_models.messages.DeletePost;
@@ -106,5 +103,12 @@ public class PostServiceImpl implements PostService {
         KafkaMessage deleteAPostMessage = new DeletePost(profileIdentity, postIdentity);
         kafkaTemplate.send(deleteAPostTopic, deleteAPostMessage);
         log.info("Delete a post message sent to Post service: Post identity: " + postIdentity);
+    }
+
+    @Override
+    public EditPostRpGatewayService retrievePostByPostIdentity(String identity) {
+        EditPostRpPostService editPostRpPostService = postServiceClient.retrieveAPostByPostIdentity(identity);
+        log.info("Retrieve a post by post identity from Post service. Post identity: " + editPostRpPostService.postIdentity());
+        return postMapper.fromEditPostRpPostServicetoEditPostRpGatewayService(editPostRpPostService);
     }
 }
