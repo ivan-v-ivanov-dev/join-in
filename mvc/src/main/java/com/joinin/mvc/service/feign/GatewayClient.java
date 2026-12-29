@@ -184,4 +184,7 @@ public interface GatewayClient {
 
     @GetMapping("/post/{identity}")
     EditPostRpGatewayService retrievePostByPostIdentity(@PathVariable String identity);
+
+    @PostMapping("/post")
+    void updateAPost(@RequestBody EditPostGatewayRq editPostGatewayRq);
 }

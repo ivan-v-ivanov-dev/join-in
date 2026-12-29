@@ -8,6 +8,7 @@ import org.mapstruct.Named;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 
 @Mapper(componentModel = "spring")
 public interface PostMapper {
@@ -42,4 +43,20 @@ public interface PostMapper {
     EditPost fromEditPostRpGatewayServicetoEditPost(EditPostRpGatewayService editPostRpGatewayService);
 
     EditPollOption fromEditPollOptionRpGatewayServicetoEditPollOption(EditPollOptionRpGatewayService pollOption);
+
+    EditPostGatewayRq fromEditPostRqToEditPostGatewayRq(EditPostRq editPostRq);
+
+    EditPollOptionsGatewayRq fromEditPollOptionRqToEditPollOptionsGatewayRq(EditPollOptionRq pollOption);
+
+    default byte[] fromMultipartFileToBytes(MultipartFile image) {
+        if (image == null || image.isEmpty()) {
+            return null;
+        }
+
+        try {
+            return image.getBytes();
+        } catch (IOException exception) {
+            throw new UncheckedIOException("Could not read the uploaded image", exception);
+        }
+    }
 }

@@ -97,6 +97,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public void updatePost(EditPostRq editPostRq) {
-
+        gatewayClient.updateAPost(postMapper.fromEditPostRqToEditPostGatewayRq(editPostRq));
+        log.info("Update a post request sent to Gateway service. Post identity: " + editPostRq.getPostIdentity());
     }
 }
