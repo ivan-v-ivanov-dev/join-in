@@ -159,9 +159,11 @@ public class PostServiceImpl implements PostService {
         }
 
         // create posts_by_author
-        PostByAuthorEntity postByAuthorEntity = postByAuthorMapper.toEntity(postByIdEntity);
-        postByAuthorRepository.save(postByAuthorEntity);
-        log.info("Post saved in posts_by_author table. Post identity: " + postByIdEntity.getPostIdentity());
+        if (groupIdentity == null || groupIdentity.isBlank()) {
+            PostByAuthorEntity postByAuthorEntity = postByAuthorMapper.toEntity(postByIdEntity);
+            postByAuthorRepository.save(postByAuthorEntity);
+            log.info("Post saved in posts_by_author table. Post identity: " + postByIdEntity.getPostIdentity());
+        }
 
         // create posts_by_group
         if (groupIdentity != null && !groupIdentity.isBlank()) {
