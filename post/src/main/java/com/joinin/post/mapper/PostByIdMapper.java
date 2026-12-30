@@ -78,7 +78,7 @@ public class PostByIdMapper {
                 .build();
     }
 
-    private List<PollOption> mapPollOptions(List<String> pollOptions) {
+    public List<PollOption> mapPollOptions(List<String> pollOptions) {
 
         return pollOptions.stream()
                 .map(option -> PollOption.builder()

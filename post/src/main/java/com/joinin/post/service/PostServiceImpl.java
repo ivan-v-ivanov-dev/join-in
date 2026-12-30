@@ -5,6 +5,7 @@ import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.DeletePostAndCommentReactions;
 import com.join_in.kafka_models.messages.Notification;
 import com.join_in.kafka_models.messages.PostImage;
+import com.join_in.kafka_models.messages.UpdatePostImage;
 import com.joinin.post.mapper.*;
 import com.joinin.post.model.*;
 import com.joinin.post.repository.*;
@@ -48,6 +49,7 @@ public class PostServiceImpl implements PostService {
     private final FeedUserMapper feedUserMapper;
     private final CommentByAuthorMapper commentByAuthorMapper;
     private final CommentByPostMapper commentByPostMapper;
+    private final ImageIdentityCalculator imageIdentityCalculator;
     private final KafkaTemplate<String, KafkaMessage> kafkaTemplate;
 
     @Value("${spring.kafka.topic.post-an-image}")
@@ -56,6 +58,8 @@ public class PostServiceImpl implements PostService {
     private String postACommentNotificationTopic;
     @Value("${spring.kafka.topic.delete-post-and-comment-reactions}")
     private String deletePostAndCommentReactionsTopic;
+    @Value("${spring.kafka.topic.update-post-image}")
+    private String updatePostImageTopic;
 
     @Override
     public List<PostRpPostService> retrievePostsByAuthor(String identity) {
@@ -159,14 +163,14 @@ public class PostServiceImpl implements PostService {
         }
 
         // create posts_by_author
-        if (groupIdentity == null || groupIdentity.isBlank()) {
+        if (groupIdentity == null || groupIdentity.trim().isEmpty()) {
             PostByAuthorEntity postByAuthorEntity = postByAuthorMapper.toEntity(postByIdEntity);
             postByAuthorRepository.save(postByAuthorEntity);
             log.info("Post saved in posts_by_author table. Post identity: " + postByIdEntity.getPostIdentity());
         }
 
         // create posts_by_group
-        if (groupIdentity != null && !groupIdentity.isBlank()) {
+        if (groupIdentity != null && !groupIdentity.trim().isEmpty()) {
             PostByGroupEntity postByGroupEntity = postByGroupMapper.toEntity(postByIdEntity);
             postByGroupRepository.save(postByGroupEntity);
             log.info("Post saved in posts_by_group table. Post identity: " + postByIdEntity.getPostIdentity());
@@ -302,5 +306,79 @@ public class PostServiceImpl implements PostService {
         }
         log.info("Retrieve a post by post identity. Post identity: " + post.getPostIdentity());
         return postByIdMapper.fromPostByIdEntitytoEditPostRpPostService(post, postImage);
+    }
+
+    @Override
+    public void editAPost(String postIdentity, String authorIdentity, String groupIdentity, String content,
+                          byte[] image, String youtubeUrl, String pollQuestion, List<String> pollOptions) {
+        Optional<PostByIdEntity> postByIdEntity = postByIdRepository.findByPostIdentity(postIdentity);
+
+        if (postByIdEntity.isEmpty()) {
+            log.info("No post found with this id. Post identity: " + postIdentity);
+        }
+
+        PostByIdEntity toRedact = postByIdEntity.get();
+
+        toRedact.setHasText(toRedact.getContent() != null && !toRedact.getContent().trim().isEmpty());
+        if (toRedact.isHasText()) {
+            toRedact.setContent(content);
+        }
+
+        toRedact.setHasImage(image != null && image.length != 0);
+        // set image identity
+        if (toRedact.isHasImage()) {
+            String oldImageIdentity = toRedact.getImageIdentity();
+            toRedact.setImageIdentity(imageIdentityCalculator.generateImageIdentity(image));
+            //Send old image identity and the new one via kafka to Media service
+            KafkaMessage updatePostImageMessage = new UpdatePostImage(toRedact.getPostIdentity(), oldImageIdentity,
+                    toRedact.getImageIdentity(), image);
+            kafkaTemplate.send(updatePostImageTopic, updatePostImageMessage);
+            log.info("New post image sent to Media service. Post identity: " + toRedact.getPostIdentity());
+        }
+
+        toRedact.setHasVideo(youtubeUrl != null && !youtubeUrl.trim().isEmpty());
+        if (toRedact.isHasVideo()) {
+            toRedact.setYoutubeUrl(youtubeUrl);
+        }
+
+        toRedact.setPoll(pollQuestion != null && !pollQuestion.trim().isEmpty());
+        if (toRedact.isPoll()) {
+            toRedact.setPollQuestion(pollQuestion);
+            toRedact.setPollOptions(postByIdMapper.mapPollOptions(pollOptions));
+        }
+
+        // update posts_by_identity
+        postByIdRepository.save(toRedact);
+
+        // update posts_by_author
+        if (groupIdentity == null || groupIdentity.trim().isEmpty()) {
+            PostByAuthorEntity postByAuthorEntity = postByAuthorMapper.toEntity(toRedact);
+            postByAuthorRepository.save(postByAuthorEntity);
+            log.info("Post updated in posts_by_author table. Post identity: " + postByAuthorEntity.getKey().getPostIdentity());
+        }
+
+        // update posts_by_group
+        if (groupIdentity != null && !groupIdentity.trim().isEmpty()) {
+            PostByGroupEntity postByGroupEntity = postByGroupMapper.toEntity(toRedact);
+            postByGroupRepository.save(postByGroupEntity);
+            log.info("Post updated in posts_by_group table. Post identity: " + postByGroupEntity.getKey().getPostIdentity());
+        }
+
+        // update feed_by_user table
+        List<FeedUserEntity> feedPosts = feedUserRepository.findAllByPostIdentity(toRedact.getPostIdentity());
+
+        feedPosts.forEach(feedPost -> {
+            feedPost.setHasText(toRedact.isHasText());
+            feedPost.setContent(toRedact.getContent());
+            feedPost.setHasImage(toRedact.isHasImage());
+            feedPost.setImageIdentity(toRedact.getImageIdentity());
+            feedPost.setHasVideo(toRedact.isHasVideo());
+            feedPost.setYoutubeUrl(toRedact.getYoutubeUrl());
+            feedPost.setPollQuestion(toRedact.getPollQuestion());
+            feedPost.setPollOptions(toRedact.getPollOptions());
+        });
+
+        feedUserRepository.saveAll(feedPosts);
+        log.info("Posts updated in feed_by_user table. Post identity: " + toRedact.getPostIdentity());
     }
 }

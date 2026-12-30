@@ -20,6 +20,8 @@ spring:
       post-a-comment-notification: post-a-comment-notification
       delete-a-post: delete-a-post
       delete-post-and-comment-reactions: delete-post-and-comment-reactions
+      edit-a-post: edit-a-post
+      update-post-image: update-post-image
 
   cassandra:
     contact-points: post-cassandra

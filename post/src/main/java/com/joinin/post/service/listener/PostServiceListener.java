@@ -3,6 +3,7 @@ package com.joinin.post.service.listener;
 import com.join_in.kafka_models.KafkaMessage;
 import com.join_in.kafka_models.messages.Comment;
 import com.join_in.kafka_models.messages.DeletePost;
+import com.join_in.kafka_models.messages.EditPost;
 import com.join_in.kafka_models.messages.Post;
 import com.joinin.post.service.contract.PostService;
 import lombok.RequiredArgsConstructor;
@@ -45,5 +46,21 @@ public class PostServiceListener {
         DeletePost deleteAPost = (DeletePost) message;
         log.info("New delete a post message received from Gateway service. Post identity: " + deleteAPost.postIdentity());
         postService.deleteAPost(deleteAPost.profileIdentity(), deleteAPost.postIdentity());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.edit-a-post}",
+            groupId = "${spring.kafka.group-id}")
+    public void editAPost(KafkaMessage message) {
+        EditPost editPost = (EditPost) message;
+        log.info("New edit a post message received from Gateway service. Post identity: " + editPost.postIdentity());
+        postService.editAPost(editPost.postIdentity(),
+                editPost.authorIdentity(),
+                editPost.groupIdentity(),
+                editPost.content(),
+                editPost.image(),
+                editPost.youtubeUrl(),
+                editPost.pollQuestion(),
+                editPost.pollOptions());
     }
 }

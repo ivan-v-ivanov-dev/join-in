@@ -26,4 +26,7 @@ public interface PostService {
     void deleteAPost(String profileIdentity, String postIdentity);
 
     EditPostRpPostService retrieveAPostByPostIdentity(String identity);
+
+    void editAPost(String postIdentity, String authorIdentity, String groupIdentity, String content,
+                   byte[] image, String youtubeUrl, String pollQuestion, List<String> pollOptions);
 }
