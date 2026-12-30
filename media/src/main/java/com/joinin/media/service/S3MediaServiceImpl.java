@@ -313,8 +313,8 @@ public class S3MediaServiceImpl implements S3MediaService {
                     .build();
 
             s3Client.putObject(request, RequestBody.fromBytes(webpBytes));
-            log.info("Updated post image. Image identity: {}, S3 key: {}", newImageIdentity, objectKey);
             postService.updatePostNewImageUrl(postIdentity, objectKey);
+            log.info("Updated post image. Image identity: {}, S3 key: {}", newImageIdentity, objectKey);
         } catch (IOException exception) {
             log.error("Could not convert post image to WebP. Image identity: {}", newImageIdentity, exception);
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,

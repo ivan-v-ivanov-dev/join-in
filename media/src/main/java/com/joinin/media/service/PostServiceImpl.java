@@ -31,6 +31,10 @@ public class PostServiceImpl implements PostService {
     @Override
     public void updatePostNewImageUrl(String postIdentity, String objectKey) {
         Post post = postRepository.retrieveByIdentity(postIdentity);
+        if (post == null) {
+            savePost(postIdentity, objectKey);
+            return;
+        }
         post.setImageUrl(objectKey);
         postRepository.save(post);
     }
