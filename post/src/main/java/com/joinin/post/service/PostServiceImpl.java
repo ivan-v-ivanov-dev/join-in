@@ -312,7 +312,6 @@ public class PostServiceImpl implements PostService {
     public void editAPost(String postIdentity, String authorIdentity, String groupIdentity, String content,
                           byte[] image, String youtubeUrl, String pollQuestion, List<String> pollOptions) {
         Optional<PostByIdEntity> postByIdEntity = postByIdRepository.findByPostIdentity(postIdentity);
-
         if (postByIdEntity.isEmpty()) {
             log.info("No post found with this id. Post identity: " + postIdentity);
         }
@@ -363,6 +362,8 @@ public class PostServiceImpl implements PostService {
             postByGroupRepository.save(postByGroupEntity);
             log.info("Post updated in posts_by_group table. Post identity: " + postByGroupEntity.getKey().getPostIdentity());
         }
+
+        log.info("*** " + toRedact);
 
         // update feed_by_user table
         List<FeedUserEntity> feedPosts = feedUserRepository.findAllByPostIdentity(toRedact.getPostIdentity());

@@ -27,4 +27,11 @@ public class PostServiceImpl implements PostService {
         postRepository.save(post);
         log.info("Post image saved in database. Post identity: " + postIdentity);
     }
+
+    @Override
+    public void updatePostNewImageUrl(String postIdentity, String objectKey) {
+        Post post = postRepository.retrieveByIdentity(postIdentity);
+        post.setImageUrl(objectKey);
+        postRepository.save(post);
+    }
 }

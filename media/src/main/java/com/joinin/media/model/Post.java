@@ -1,15 +1,13 @@
 package com.joinin.media.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.ToString;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 @AllArgsConstructor
 @Getter
+@Setter
 @Builder
 @ToString
 @Document(collection = "posts")
