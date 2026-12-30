@@ -12,7 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import software.amazon.awssdk.core.exception.SdkException;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -242,7 +241,6 @@ public class S3MediaServiceImpl implements S3MediaService {
     }
 
     @Override
-    @Transactional
     public void uploadPostImage(String postIdentity, String imageIdentity, byte[] imageBytes) {
         if (imageBytes == null || imageBytes.length == 0) {
             log.error("Post image cannot be empty");
@@ -283,7 +281,6 @@ public class S3MediaServiceImpl implements S3MediaService {
     }
 
     @Override
-    @Transactional
     public void updatePostImage(String postIdentity, String oldImageIdentity, String newImageIdentity, byte[] imageBytes) {
         if (imageBytes == null || imageBytes.length == 0) {
             log.error("Post image cannot be empty");
