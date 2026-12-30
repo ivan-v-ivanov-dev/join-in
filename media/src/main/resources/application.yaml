@@ -23,6 +23,7 @@ spring:
       update-background-image: update-background-image
       upload-album-image: upload-album-image
       post-an-image: post-an-image
+      update-post-image: update-post-image
 
 aws:
   s3:

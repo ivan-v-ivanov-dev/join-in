@@ -27,4 +27,6 @@ public interface S3MediaService {
     String uploadAlbumImage(String identity, byte[] bytes, String imageName);
 
     void uploadPostImage(String postIdentity, String imageIdentity, byte[] imageBytes);
+
+    void updatePostImage(String postIdentity, String oldImageIdentity, String newImageIdentity, byte[] imageBytes);
 }

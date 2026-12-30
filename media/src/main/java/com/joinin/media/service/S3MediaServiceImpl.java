@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import software.amazon.awssdk.core.exception.SdkException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
@@ -265,6 +266,59 @@ public class S3MediaServiceImpl implements S3MediaService {
         } catch (S3Exception exception) {
             log.error("Could not upload post image. Identity: {}, status: {}, code: {}, message: {}",
                     imageIdentity,
+                    exception.statusCode(),
+                    exception.awsErrorDetails() == null
+                            ? null
+                            : exception.awsErrorDetails().errorCode(),
+                    exception.awsErrorDetails() == null
+                            ? exception.getMessage()
+                            : exception.awsErrorDetails().errorMessage(),
+                    exception
+            );
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Could not upload post image to S3.", exception);
+        }
+    }
+
+    @Override
+    public void updatePostImage(String postIdentity, String oldImageIdentity, String newImageIdentity, byte[] imageBytes) {
+        if (imageBytes == null || imageBytes.length == 0) {
+            log.error("Post image cannot be empty");
+            return;
+        }
+
+        //delete old image
+        String objectKeyToDelete = POST_FOLDER + "/" + oldImageIdentity + ".webp";
+        try {
+            s3Client.deleteObject(DeleteObjectRequest.builder()
+                    .bucket(bucket)
+                    .key(objectKeyToDelete)
+                    .build());
+            log.info("Deleted old post image. S3 key: " + objectKeyToDelete);
+        } catch (SdkException exception) {
+            log.error("Could not delete old post image. S3 key: " + objectKeyToDelete, exception);
+        }
+
+        // upload new image
+        try {
+            byte[] webpBytes = imageConverterService.convertToWebp(imageBytes);
+            String objectKey = POST_FOLDER + "/" + newImageIdentity + ".webp";
+            PutObjectRequest request = PutObjectRequest.builder()
+                    .bucket(bucket)
+                    .key(objectKey)
+                    .contentType("image/webp")
+                    .build();
+
+            s3Client.putObject(request, RequestBody.fromBytes(webpBytes));
+            log.info("Updated post image. Image identity: {}, S3 key: {}", newImageIdentity, objectKey);
+            postService.savePost(postIdentity, objectKey);
+        } catch (IOException exception) {
+            log.error("Could not convert post image to WebP. Image identity: {}", newImageIdentity, exception);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Could not convert post image to WebP.", exception);
+        } catch (S3Exception exception) {
+            log.error("Could not upload updated post image. Image identity: {}, status: {}, code: {}, message: {}",
+                    newImageIdentity,
                     exception.statusCode(),
                     exception.awsErrorDetails() == null
                             ? null

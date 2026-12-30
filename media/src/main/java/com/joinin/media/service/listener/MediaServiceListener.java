@@ -65,6 +65,17 @@ public class MediaServiceListener {
     public void postAnImage(KafkaMessage message) {
         PostImage postImageMessage = (PostImage) message;
         log.info("New post image message received from Post service. Post identity: " + postImageMessage.postIdentity());
-        s3MediaService.uploadPostImage(postImageMessage.postIdentity(), postImageMessage.imageIdentity(), postImageMessage.imageBytes());
+        s3MediaService.uploadPostImage(postImageMessage.postIdentity(), postImageMessage.imageIdentity(),
+                postImageMessage.imageBytes());
+    }
+
+    @KafkaListener(
+            topics = "${spring.kafka.topic.update-post-image}",
+            groupId = "${spring.kafka.group-id}")
+    public void updatePostImage(KafkaMessage message) {
+        UpdatePostImage updatePostImageMessage = (UpdatePostImage) message;
+        log.info("New update post image message received from Post service. Post identity: " + updatePostImageMessage.postIdentity());
+        s3MediaService.updatePostImage(updatePostImageMessage.postIdentity(), updatePostImageMessage.oldImageIdentity(),
+                updatePostImageMessage.newImageIdentity(), updatePostImageMessage.imageBytes());
     }
 }
